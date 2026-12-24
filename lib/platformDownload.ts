@@ -8,38 +8,13 @@ export type PlatformDownload = {
   external: boolean;
 };
 
-export const PLATFORM_DOWNLOADS: Record<
-  Exclude<Platform, 'web' | 'unknown'>,
-  PlatformDownload
-> = {
-  mac: {
-    key: 'mac',
-    label: 'Download for Mac',
-    href: '/download/mac',
-    iconSrc: '/images/platforms/apple.svg',
-    external: false,
-  },
-  windows: {
-    key: 'windows',
-    label: 'Download for Windows',
-    href: '/download/windows',
-    iconSrc: '/images/platforms/windows.svg',
-    external: false,
-  },
-  ios: {
-    key: 'ios',
-    label: 'Download for iOS',
-    href: 'https://apps.apple.com/app/trooper',
-    iconSrc: '/images/platforms/apple.svg',
-    external: true,
-  },
-  android: {
-    key: 'android',
-    label: 'Download for Android',
-    href: 'https://play.google.com/store/apps/details?id=com.trooper',
-    iconSrc: '/images/platforms/android.svg',
-    external: true,
-  },
+/** Only macOS has a public installer today. Add a platform here when its build ships. */
+export const MAC_DOWNLOAD: PlatformDownload = {
+  key: 'mac',
+  label: 'Download for Mac',
+  href: '/download/mac',
+  iconSrc: '/images/platforms/apple.svg',
+  external: false,
 };
 
 export function detectPlatform(): Platform {
@@ -57,16 +32,14 @@ export function detectPlatform(): Platform {
   return 'web';
 }
 
+/** The Mac installer on a Mac. Everyone else gets the page that says what they can use now. */
 export function getPlatformDownload(platform: Platform): PlatformDownload {
-  if (platform === 'mac' || platform === 'windows' || platform === 'ios' || platform === 'android') {
-    return PLATFORM_DOWNLOADS[platform];
-  }
-
+  if (platform === 'mac') return MAC_DOWNLOAD;
   return {
-    key: 'unknown',
-    label: 'Download apps',
+    key: platform,
+    label: 'Get Trooper',
     href: '/download',
-    iconSrc: '/images/platforms/apple.svg',
+    iconSrc: '',
     external: false,
   };
 }

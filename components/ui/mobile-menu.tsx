@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X } from 'lucide-react'
 
+import CompareMark from '@/components/compare/CompareMark'
 import HeroDownloadButtons from '@/components/HeroDownloadButtons'
 import NavItemIcon from './NavItemIcon'
 
@@ -30,9 +31,13 @@ function Accordion({ label, items, sections, onNavigate, defaultOpen = false }: 
         onClick={onNavigate}
         className={`flex items-center gap-3 rounded-lg p-2 text-slate-800 active:bg-slate-50`}
       >
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${item.bgColor}`}>
-          <NavItemIcon item={item} className={`h-5 w-5 ${item.iconColor}`} />
-        </span>
+        {item.compareLogo !== undefined ? (
+          <CompareMark name={item.title} logo={item.compareLogo ?? undefined} size={36} />
+        ) : (
+          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${item.bgColor}`}>
+            <NavItemIcon item={item} className={`h-5 w-5 ${item.iconColor}`} />
+          </span>
+        )}
         <span className="min-w-0 flex-1">
           <span className={`block text-sm font-medium text-slate-900`}>{item.title}</span>
           {item.description ? <span className={`block truncate text-xs text-slate-500`}>{item.description}</span> : null}

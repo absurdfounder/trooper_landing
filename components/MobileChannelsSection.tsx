@@ -20,7 +20,6 @@ import FieldCommsChannelIcon from '@/components/marketing/FieldCommsChannelIcon'
 import PixelButton from '@/components/ui/PixelButton';
 import TrooperAvatar from '@/components/ui/TrooperAvatar';
 import { getTrooper } from '@/lib/troopers';
-import { PLATFORM_DOWNLOADS } from '@/lib/platformDownload';
 
 const CHANNEL_BADGES: { id: string; name: string }[] = [
   { id: 'imessage', name: 'iMessage' },
@@ -725,9 +724,6 @@ function ChannelBadge({ id, name }: { id: string; name: string }) {
 }
 
 export default function MobileChannelsSection() {
-  const ios = PLATFORM_DOWNLOADS.ios;
-  const android = PLATFORM_DOWNLOADS.android;
-
   return (
     <section className="relative overflow-visible bg-canvas">
       <div className="rail overflow-visible py-9 sm:py-16 lg:py-20">
@@ -742,8 +738,8 @@ export default function MobileChannelsSection() {
               on the go.
             </h2>
             <p className="lede">
-              Text your agents from the apps you already live in. Review work and ship from the
-              Trooper app.
+              Text your agents from the apps you already use. They reply there, and the work shows
+              up on your board.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -752,33 +748,7 @@ export default function MobileChannelsSection() {
               ))}
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <PixelButton href={ios.href} external={ios.external} size="sm" tone="dark">
-                <span className="inline-flex items-center gap-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={ios.iconSrc}
-                    alt=""
-                    aria-hidden
-                    className="h-4 w-4 object-contain btn-ink-mark"
-                  />
-                  {ios.label}
-                </span>
-              </PixelButton>
-              <PixelButton
-                href={android.href}
-                external={android.external}
-                size="sm"
-                variant="outline"
-                tone="dark"
-              >
-                <span className="inline-flex items-center gap-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={android.iconSrc} alt="" aria-hidden className="theme-invert h-4 w-4 object-contain" />
-                  {android.label}
-                </span>
-              </PixelButton>
-            </div>
+            <p className="mt-6 text-sm text-ink-muted">Trooper apps for iPhone and Android are coming soon.</p>
 
             <Link href="/channels" className="group link-mono mt-5 inline-flex">
               <span>Browse all channels</span>

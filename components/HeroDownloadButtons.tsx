@@ -17,8 +17,8 @@ function PlatformIcon({ src, className = '' }: { src: string; className?: string
 }
 
 /**
- * One download CTA for the visitor's OS (Mac / Windows / iOS / Android).
- * Detects after mount so SSR stays stable; falls back to the apps page on web.
+ * One download CTA: the Mac installer on a Mac, the download page everywhere else.
+ * Detects after mount so the server render stays stable.
  */
 export default function HeroDownloadButtons({
   className = '',
@@ -224,10 +224,12 @@ export default function HeroDownloadButtons({
       icon={icon}
     >
       <span className="inline-flex items-center gap-2">
-        <PlatformIcon
-          src={download.iconSrc}
-          className={lightFace ? (tone === 'dark' ? 'btn-ink-mark' : 'brightness-0 invert') : 'theme-invert'}
-        />
+        {download.iconSrc ? (
+          <PlatformIcon
+            src={download.iconSrc}
+            className={lightFace ? (tone === 'dark' ? 'btn-ink-mark' : 'brightness-0 invert') : 'theme-invert'}
+          />
+        ) : null}
         {download.label}
       </span>
     </PixelButton>

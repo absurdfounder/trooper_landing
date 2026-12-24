@@ -55,7 +55,7 @@ export default function DashboardShowcaseSection() {
         >
           <div className="relative z-[1] overflow-x-clip overflow-y-hidden rounded-[inherit] px-2 py-4 sm:px-4 sm:py-6">
             <DeferredMount minHeight={280}>
-              <TrooperAppDashboardDemo maxHeight={360} />
+              <TrooperAppDashboardDemo />
             </DeferredMount>
           </div>
         </motion.div>

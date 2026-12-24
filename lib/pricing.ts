@@ -10,10 +10,3 @@ export const PRICING_USD = {
 export function formatUsd(amount: number) {
   return `$${amount}`;
 }
-
-export const SEAT_INCLUDES = [
-  'Unlimited messaging and calls for your team and agents.',
-  'Recharge credits, or bring your own keys.',
-  'Use your existing Claude and ChatGPT subscription.',
-  'Unlimited research: web search, scraping, and extraction.',
-] as const;

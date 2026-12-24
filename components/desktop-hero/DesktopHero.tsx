@@ -13,10 +13,10 @@ const PROVIDERS = [
 /** Home hero: a day or night sky, one headline, two actions and the product. */
 export default function DesktopHero() {
   return (
-    <section className="trooper-hero keep-light">
+    <section className="trooper-hero">
       <HeroSky />
 
-      <div className="trooper-hero-content relative z-10">
+      <div className="trooper-hero-content keep-light relative z-10">
         <h1 className="trooper-hero-title">
           <span>Give the order.</span>
           <span>Your troopers ship it.</span>

@@ -53,7 +53,7 @@ const GROUPS: { title: string; rows: Row[] }[] = [
     title: 'Team',
     rows: [
       { feature: 'Add team members', self: false, seat: true },
-      { feature: 'Mac, Windows, iOS, and Android apps', self: true, seat: true },
+      { feature: 'Mac app (Windows, iOS and Android coming soon)', self: true, seat: true },
     ],
   },
   {

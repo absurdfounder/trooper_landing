@@ -47,11 +47,13 @@ import { PLUGIN_CATALOG_COUNT } from '@/lib/pluginCatalog'
 import FAQ from '@/components/faq'
 import SectionShell from '@/components/ui/SectionShell'
 import ComputerUseSection from '@/components/ComputerUseSection'
+import CompareCards from '@/components/compare/CompareCards'
+import PlatformCards from '@/components/download/PlatformCards'
+import PriceExplorer from '@/components/pricing/PriceExplorer'
+import WhatTrooperDoes from '@/components/WhatTrooperDoes'
 import PlansFlowSection from '@/components/moat/PlansFlowSection'
 
-const OldWays = dynamic(() => import('@/components/OldWays'))
 const MobileChannelsSection = dynamic(() => import('@/components/MobileChannelsSection'))
-const CompanyBrainSection = dynamic(() => import('@/components/CompanyBrainSection'))
 
 const USE_CASES = [
   ['AI that codes', '/use-cases/writes-code'],
@@ -82,20 +84,30 @@ export default function Home() {
       </SectionShell>
 
       <SectionShell rhythm noBorder>
-        <OldWays limit={3} />
+        <WhatTrooperDoes />
       </SectionShell>
 
       <ComputerUseSection />
-
-      <SectionShell rhythm noBorder>
-        <CompanyBrainSection />
-      </SectionShell>
 
       <SectionShell rhythm noBorder>
         <PlansFlowSection />
       </SectionShell>
 
       <MobileChannelsSection />
+
+      <SectionShell id="pricing" rhythm noBorder>
+        <PriceExplorer showFullPricingLink />
+      </SectionShell>
+
+      <SectionShell id="download" rhythm noBorder>
+        <h2 className="h2-section">Get Trooper</h2>
+        <p className="lede">Use the Mac app or your browser. Both open the same workspace.</p>
+        <div className="mt-10"><PlatformCards /></div>
+      </SectionShell>
+
+      <SectionShell rhythm noBorder>
+        <CompareCards />
+      </SectionShell>
 
       <SectionShell rhythm noBorder>
         <FAQ />

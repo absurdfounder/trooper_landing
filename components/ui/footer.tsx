@@ -3,6 +3,7 @@
 import FooterWordmark from '@/components/ui/FooterWordmark';
 import PixelButton from '@/components/ui/PixelButton';
 import Link from 'next/link';
+import { COMPARISON_LIST } from '@/lib/comparisonList';
 import { getFaviconUrl } from '@/lib/favicon';
 import {
   Twitter,
@@ -103,7 +104,6 @@ const productColumn: FooterColumn = {
         { label: 'Use Cases', href: '/use-cases' },
         { label: 'AI that codes', href: '/use-cases/writes-code' },
         { label: 'Customer service AI', href: '/use-cases/customer-support' },
-        { label: 'Alternatives', href: '/alternatives' },
         { label: 'AI coding IDEs', href: '/ai-coding-ide' },
         { label: 'Affiliate', href: '/affiliate' },
         { label: 'Documentation', href: 'https://docs.openclaw.ai', external: true },
@@ -115,8 +115,15 @@ const productColumn: FooterColumn = {
 
 const ecosystemColumn: FooterColumn = {
   number: '04',
-  eyebrow: 'OpenClaw Ecosystem',
+  eyebrow: 'Compare',
   groups: [
+    {
+      heading: 'Compare',
+      links: [
+        ...COMPARISON_LIST.slice(0, 9).map((item) => ({ label: `vs ${item.name}`, href: `/alternatives/${item.slug}` })),
+        { label: 'All comparisons', href: '/alternatives' },
+      ],
+    },
     {
       heading: 'OpenClaw Ecosystem',
       links: [

@@ -251,3 +251,120 @@ html[data-theme='dark'] #computer-use figure { filter: brightness(0.78); }
 
 :root { --photo-light: 1.06; }
 html[data-theme='dark'] { --photo-light: 0.4; }
+
+/* The app in the hero (components/hero-app). Real size, no scaling. */
+.hero-app-window { height: 620px; }
+@media (max-width: 767px) { .hero-app-window { height: min(560px, 82vh); } }
+.hero-app-scroll { scrollbar-width: none; }
+.hero-app-scroll::-webkit-scrollbar { display: none; }
+.hero-app-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgb(var(--c-ink-faint));
+  animation: hero-app-dot 1.1s ease-in-out infinite;
+}
+.hero-app-dots i:nth-child(2) { animation-delay: 0.14s; }
+.hero-app-dots i:nth-child(3) { animation-delay: 0.28s; }
+@keyframes hero-app-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.hero-app-progress {
+  height: 3px;
+  border-radius: 9999px;
+  background:
+    linear-gradient(90deg, transparent, #338cf5, transparent) 0 0 / 45% 100% no-repeat,
+    rgb(var(--c-shade) / 0.07);
+  animation: hero-app-progress 1.5s ease-in-out infinite;
+}
+@keyframes hero-app-progress {
+  from { background-position: -80% 0, 0 0; }
+  to { background-position: 180% 0, 0 0; }
+}
+.hero-app-nudge { animation: hero-app-nudge 1.8s ease-out 0.6s infinite; }
+@keyframes hero-app-nudge {
+  from { box-shadow: 0 0 0 0 rgba(51, 140, 245, 0.5); }
+  70%, to { box-shadow: 0 0 0 10px rgba(51, 140, 245, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-app-dots i, .hero-app-progress, .hero-app-nudge { animation: none !important; }
+}
+
+/* Comparison pages open with a shorter sky. */
+.compare-hero { --sky-height: 100%; }
+.compare-hero .page-hero-padding { padding-top: calc(var(--site-header-height) + clamp(2.5rem, 7vh, 4.5rem)); }
+.compare-hero .page-hero-padding::before { inset: 6% 2% 34%; }
+
+/* The price you can look at through a lens (components/pricing/PriceExplorer). */
+.price-lens {
+  --lens: clamp(130px, 17vw, 210px);
+  position: relative;
+  margin: 1.5rem auto 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 0.5rem;
+  cursor: default;
+  user-select: none;
+}
+.price-lens-text {
+  display: block;
+  color: rgb(var(--c-ink));
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+  font-size: clamp(6.5rem, 21vw, 16rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price-lens-glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--lens);
+  height: var(--lens);
+  overflow: hidden;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(calc(var(--lens-x, 0px) - 50%), calc(var(--lens-y, 0px) - 50%));
+  transition: opacity 0.2s ease;
+  background: linear-gradient(135deg, #e3f1ff, #fff 45%, #eaf6ff);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 10px 24px rgba(255, 255, 255, 0.9),
+    inset 0 -12px 28px rgba(51, 140, 245, 0.28),
+    0 0 0 1px rgba(8, 40, 90, 0.12),
+    0 18px 40px rgba(8, 40, 90, 0.2);
+}
+.price-lens[data-lens='on'] .price-lens-glass {
+  opacity: 1;
+  transform: translate(calc(var(--lens-x, 0px) - 50%), calc(var(--lens-y, 0px) - 50%));
+}
+/* The enlarged copy moves so the point under the pointer stays under the pointer. */
+.price-lens-zoom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 0.5rem;
+  transform-origin: 0 0;
+  transform:
+    translate(calc(var(--lens) / 2 - var(--lens-x, 0px) * 1.45), calc(var(--lens) / 2 - var(--lens-y, 0px) * 1.45))
+    scale(1.45);
+}
+.price-lens-zoom .price-lens-text {
+  color: transparent;
+  background: linear-gradient(120deg, #1c6fd6, #52b7f0 45%, #2a9d72);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme='dark'] .price-lens-glass {
+  background: linear-gradient(135deg, #14233f, #0d1424 50%, #15263f);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 10px 24px rgba(255, 255, 255, 0.07),
+    inset 0 -12px 28px rgba(82, 183, 240, 0.25),
+    0 18px 40px rgba(0, 0, 0, 0.5);
+}

@@ -34,6 +34,8 @@ import {
   Zap,
 } from 'lucide-react'
 
+import { COMPARISON_LIST } from '@/lib/comparisonList'
+
 export type NavItem = {
   href: string
   title: string
@@ -41,6 +43,8 @@ export type NavItem = {
   meta?: string
   iconSrc?: string
   brandMark?: 'notion' | 'linear'
+  /** Set on comparison links. null means the product has no logo file, so its first letter shows. */
+  compareLogo?: { src: string; mono?: boolean } | null
   icon: LucideIcon
   iconColor: string
   bgColor: string
@@ -146,14 +150,18 @@ const resourceSections = [
     ],
   },
   {
-    label: 'Compare',
+    label: 'Research',
     items: [
-      { href: '/alternatives', title: 'AI agent alternatives', description: 'Compare agent apps and runtimes', icon: Scale, iconColor: 'text-indigo-700', bgColor: 'bg-indigo-100' },
       { href: '/ai-coding-ide', title: 'AI coding tools', description: 'Compare coding agents and IDEs', icon: Code, iconColor: 'text-sky-700', bgColor: 'bg-sky-100' },
       { href: '/benchmarks', title: 'Model benchmarks', description: 'Compare quality, speed and cost', icon: BarChart3, iconColor: 'text-amber-700', bgColor: 'bg-amber-100' },
     ],
   },
 ] satisfies { label: string; items: NavItem[] }[]
+
+const compareNavItems: NavItem[] = COMPARISON_LIST.map((item) => ({
+  href: `/alternatives/${item.slug}`, title: item.name, description: item.what, compareLogo: item.logo ?? null,
+  icon: Scale, iconColor: 'text-slate-700', bgColor: 'bg-white',
+}))
 
 /** The header shows the features people ask about first. The footer lists every page. */
 const HEADER_FEATURES = [
@@ -198,9 +206,13 @@ export const headerDropdownGroups = [
     footerText: 'Trooper by role and industry.', footerLabel: 'All industries', footerHref: '/industries',
   },
   {
+    key: 'compare', label: 'Compare', variant: 'catalog', items: compareNavItems,
+    footerText: 'Checked with each company’s own site.', footerLabel: 'All comparisons', footerHref: '/alternatives',
+  },
+  {
     key: 'guides', label: 'Guides', variant: 'resources', sections: resourceSections,
     items: resourceSections.flatMap((section) => section.items),
-    footerText: 'Get started, and compare your options.', footerLabel: 'All comparisons', footerHref: '/alternatives',
+    footerText: 'Short reads to help you begin.', footerLabel: 'Use cases', footerHref: '/use-cases',
   },
 ] satisfies readonly HeaderDropdownGroup[]
 

@@ -90,9 +90,9 @@ export const HUB_OG_PAGES: Record<string, OgHeroContent> = {
   alternatives: hub(
     'alternatives',
     'Comparisons',
+    'Compare',
     'Trooper',
-    'alternatives',
-    'Compare Trooper to other AI workforce and automation platforms.',
+    'How Trooper differs from Grok Bot, OpenClaw, Claude Cowork, Devin and others.',
   ),
   showcase: hub(
     'showcase',

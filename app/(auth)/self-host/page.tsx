@@ -20,7 +20,7 @@ const STEPS = [
   {
     number: '01',
     title: 'Install it.',
-    example: 'Download the Mac or Windows app, or clone the repo and run the CLI. Same product, on hardware you control.',
+    example: 'Download the Mac app, or clone the repo and run the CLI. Same product, on hardware you control.',
   },
   {
     number: '02',

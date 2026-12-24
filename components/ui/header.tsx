@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { ArrowRight, ChevronDown, Github } from 'lucide-react'
+import { ArrowRight, ChevronDown, Download, Github } from 'lucide-react'
 
+import CompareMark from '@/components/compare/CompareMark'
 import FooterWordmark from '@/components/ui/FooterWordmark'
 import NavItemIcon from './NavItemIcon'
 import MobileMenu from './mobile-menu'
@@ -120,9 +121,10 @@ export default function Header({ overHero = false }: { overHero?: boolean }) {
             </a>
             <a
               href="/download"
-              className={`plausible-event-name=Get+Started plausible-event-location=Header ml-1 inline-flex min-h-9 shrink-0 items-center rounded-full px-4 text-[13px] font-semibold transition-colors sm:min-h-10 sm:text-sm ${onSky ? 'hero-cta-primary' : 'btn-ink'}`}
+              className={`plausible-event-name=Download plausible-event-location=Header ml-1 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-colors sm:min-h-10 sm:text-sm ${onSky ? 'hero-cta-primary' : 'btn-ink'}`}
             >
-              Get started
+              <Download className="h-4 w-4" strokeWidth={2.25} aria-hidden />
+              Download
             </a>
             <MobileMenu onSky={onSky} />
           </div>
@@ -232,9 +234,13 @@ function NavDropdownItem({
 function NavPluginCard({ item, onClose }: { item: NavItem; onClose: () => void }) {
   return (
     <a href={item.href} onClick={onClose} role="menuitem" className={`group flex min-h-[56px] items-center gap-3 rounded-xl p-2 transition-colors hover:bg-slate-50`}>
-      <span style={{ background: navIconGradient(item) }} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_3px_8px_rgba(0,0,0,.14)] transition-transform group-hover:scale-[1.04]">
-        <NavItemIcon item={item} className="h-[21px] w-[21px] text-white" />
-      </span>
+      {item.compareLogo !== undefined ? (
+        <CompareMark name={item.title} logo={item.compareLogo ?? undefined} size={40} />
+      ) : (
+        <span style={{ background: navIconGradient(item) }} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_3px_8px_rgba(0,0,0,.14)] transition-transform group-hover:scale-[1.04]">
+          <NavItemIcon item={item} className="h-[21px] w-[21px] text-white" />
+        </span>
+      )}
       <span className="min-w-0 flex-1">
         <span className={`block text-[14px] font-medium text-slate-900`}>{item.title}</span>
         {item.description ? <span className={`mt-1 block truncate text-[12px] text-slate-500`}>{item.description}</span> : null}
