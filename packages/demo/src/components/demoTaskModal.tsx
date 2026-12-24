@@ -5,7 +5,7 @@ import {
   X, Check, Globe, Search, FileText, GitCommit, MessageSquare, Terminal, Wrench,
   ChevronUp, Layers, Download, ArrowUp, ListTodo, Hash, Target, Tag, Code,
 } from 'lucide-react';
-import { BorderBeam } from 'border-beam';
+import { BorderBeam as RawBorderBeam } from 'border-beam';
 import { TROOPER_DEMO as C } from './demoTheme';
 import type { DemoArtifact, DemoFeedItem, DemoSubtask, DemoTag, DemoToolLog } from './demoTaskExecution';
 import { getToolIconName } from './demoTaskExecution';
@@ -41,6 +41,18 @@ const WORKSPACE_LABEL: Record<DemoWorkspaceMode, string> = {
   desktop: 'Desktop',
   nodes: 'Routine',
 };
+
+/**
+ * border-beam writes a <style> whose text React escapes on the server but not in the
+ * browser. That mismatch makes React throw away the server page and rebuild the whole
+ * document (losing <html data-theme>), so the beam only starts after mount.
+ */
+function ClientBorderBeam({ children, style, ...beam }: React.ComponentProps<typeof RawBorderBeam>) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <div style={style}>{children}</div>;
+  return <RawBorderBeam {...beam} style={style}>{children}</RawBorderBeam>;
+}
 
 /** Live generation job passed down from the runner. */
 export type DemoGenerationState = {
@@ -903,7 +915,7 @@ export function DemoTaskModal({
               nothing here; wrapping a card would have clipped its shadow.
               `line` is pure CSS keyframes, so an idle modal spends no frames.
             */}
-            <BorderBeam
+            <ClientBorderBeam
               size="line"
               colorVariant="sunset"
               theme="dark"
@@ -945,7 +957,7 @@ export function DemoTaskModal({
                 <span style={{ fontSize: 10, color: C.textSubtle }}>{canvasArtifacts.length} open</span>
               )}
             </div>
-            </BorderBeam>
+            </ClientBorderBeam>
             {/* A live generation takes the panel while it runs — the app does
                 the same, surfacing the job over whatever was open. */}
             {generationJob ? (

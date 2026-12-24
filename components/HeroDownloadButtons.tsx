@@ -27,7 +27,6 @@ export default function HeroDownloadButtons({
   tone = 'dark',
   icon,
   split = false,
-  beamSource = false,
 }: {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
@@ -36,8 +35,6 @@ export default function HeroDownloadButtons({
   icon?: ReactNode;
   /** OpenBot-style split download control, with platform availability in its menu. */
   split?: boolean;
-  /** Let the landing beam follow this visible download control. */
-  beamSource?: boolean;
 }) {
   // Keep the server render platform-neutral. The label updates immediately
   // after mount once the visitor's actual device is available.
@@ -129,10 +126,10 @@ export default function HeroDownloadButtons({
 
     return (
       <div ref={splitRef} className={`relative inline-flex ${className}`}>
-        <div data-hero-beam-source={beamSource ? '' : undefined} className="inline-flex min-h-12 overflow-hidden rounded-full bg-white text-[#15151a] shadow-[0_10px_36px_rgba(0,0,0,.22)] ring-1 ring-white/70">
+        <div className="hero-cta-primary inline-flex min-h-12 overflow-hidden rounded-full">
           <Link
             href="/download/mac"
-            className="inline-flex min-h-12 items-center justify-center gap-2.5 px-5 text-[15px] font-semibold tracking-[-0.02em] transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7aa824] sm:px-6 sm:text-base"
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 px-5 text-[15px] font-semibold tracking-[-0.02em] transition-colors hover:bg-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7aa824] sm:px-6 sm:text-base"
           >
             <PlatformIcon src="/images/platforms/apple.svg" className="h-[18px] w-[18px]" />
             <span>Download for macOS</span>
@@ -145,7 +142,7 @@ export default function HeroDownloadButtons({
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             aria-controls="hero-platform-menu"
-            className="inline-flex min-h-12 w-12 items-center justify-center transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7aa824] sm:w-[3.25rem]"
+            className="inline-flex min-h-12 w-12 items-center justify-center transition-colors hover:bg-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7aa824] sm:w-[3.25rem]"
           >
             <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${menuOpen ? 'rotate-180' : ''}`} />
           </button>
@@ -158,32 +155,32 @@ export default function HeroDownloadButtons({
             role="menu"
             aria-label="Download by platform"
             style={{ left: menuPosition.left, top: menuPosition.top }}
-            className="fixed z-[1000] max-h-[min(22rem,calc(100vh-1.5rem))] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-white/12 bg-[#17171c]/95 p-2 text-white shadow-[0_24px_80px_rgba(0,0,0,.55)] ring-1 ring-black/30 backdrop-blur-2xl animate-[trooperPlatformMenuIn_.18s_cubic-bezier(.2,.8,.2,1)]"
+            className="fixed z-[1000] max-h-[min(22rem,calc(100vh-1.5rem))] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-black/[0.08] bg-white p-2 text-ink shadow-xl animate-[trooperPlatformMenuIn_.18s_cubic-bezier(.2,.8,.2,1)]"
           >
-            <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40">
+            <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
               Choose your platform
             </p>
             {options.map((option) => {
               const row = (
                 <>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-white/80">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-canvas-warm text-ink">
                     {option.icon === 'linux' ? (
-                      <LinuxMark className="h-[17px] w-[17px] text-white/85" />
+                      <LinuxMark className="h-[17px] w-[17px] text-ink" />
                     ) : (
                       <PlatformIcon
                         src={`/images/platforms/${option.icon === 'apple' ? 'apple' : option.icon}.svg`}
-                        className="h-[17px] w-[17px] brightness-0 invert"
+                        className="theme-invert h-[17px] w-[17px]"
                       />
                     )}
                   </span>
                   <span className="min-w-0 flex-1 text-left">
-                    <span className="block text-sm font-medium text-white">{option.name}</span>
-                    <span className={`mt-0.5 block text-[11px] ${option.available ? 'text-emerald-300' : 'text-white/45'}`}>
+                    <span className="block text-sm font-medium text-ink">{option.name}</span>
+                    <span className={`mt-0.5 block text-[11px] ${option.available ? 'text-ok-700' : 'text-ink-faint'}`}>
                       {option.status}
                     </span>
                   </span>
                   {option.available ? (
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,.7)]" aria-hidden />
+                    <span className="h-1.5 w-1.5 rounded-full bg-ok-500" aria-hidden />
                   ) : null}
                 </>
               );
@@ -194,7 +191,7 @@ export default function HeroDownloadButtons({
                   href="/download/mac"
                   role="menuitem"
                   onClick={() => setMenuOpen(false)}
-                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/50"
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-canvas-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/40"
                 >
                   {row}
                 </Link>
@@ -229,7 +226,7 @@ export default function HeroDownloadButtons({
       <span className="inline-flex items-center gap-2">
         <PlatformIcon
           src={download.iconSrc}
-          className={lightFace ? 'brightness-0 invert' : undefined}
+          className={lightFace ? (tone === 'dark' ? 'btn-ink-mark' : 'brightness-0 invert') : 'theme-invert'}
         />
         {download.label}
       </span>

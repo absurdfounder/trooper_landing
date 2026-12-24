@@ -251,7 +251,7 @@ export default function OldStackComparison({ content, bgClass = 'bg-white' }: Pr
         ) : null}
       </div>
 
-      <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-[auto_auto_auto] lg:items-stretch lg:gap-0">
+      <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-[auto_auto_auto] lg:items-stretch lg:gap-0">
         <div className="lg:col-start-1 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
           <div className="relative lg:self-end">
           <div className="relative mx-auto mt-[18px] h-[444px] w-full max-w-[336px] lg:mt-5 lg:h-[460px] lg:w-[412px] lg:max-w-none">
@@ -300,62 +300,62 @@ export default function OldStackComparison({ content, bgClass = 'bg-white' }: Pr
         </div>
 
         <div className="flex items-center justify-center gap-3.5 py-2 lg:col-start-2 lg:row-span-3 lg:flex-col lg:px-6 lg:py-0">
-          <span className="h-px min-w-[36px] flex-1 bg-neutral-900/[0.12] lg:h-auto lg:min-h-[54px] lg:w-px lg:min-w-0 lg:flex-none" />
-          <span className="whitespace-nowrap text-center text-[10px] font-semibold uppercase leading-normal tracking-[0.16em] text-neutral-400 lg:[writing-mode:vertical-rl] lg:rotate-180 lg:tracking-[0.18em]">
+          <span className="h-px min-w-4 flex-1 bg-neutral-900/[0.12] lg:h-auto lg:min-h-[54px] lg:w-px lg:min-w-0 lg:flex-none" />
+          <span className="text-center lg:whitespace-nowrap text-[10px] font-semibold uppercase leading-normal tracking-[0.16em] text-neutral-400 lg:[writing-mode:vertical-rl] lg:rotate-180 lg:tracking-[0.18em]">
             {content.dividerLabel}
           </span>
           <span aria-hidden className="text-[13px] leading-none text-neutral-300">
             ↓
           </span>
-          <span className="h-px min-w-[36px] flex-1 bg-neutral-900/[0.12] lg:h-auto lg:min-h-[54px] lg:w-px lg:min-w-0 lg:flex-none" />
+          <span className="h-px min-w-4 flex-1 bg-neutral-900/[0.12] lg:h-auto lg:min-h-[54px] lg:w-px lg:min-w-0 lg:flex-none" />
         </div>
 
         <div className="lg:col-start-3 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
           <div className="flex w-full justify-center lg:mt-5 lg:self-end">
           <div
             data-mock-ui
-            className="flex h-[444px] w-full max-w-[440px] flex-col overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] lg:h-[460px]"
+            className="flex h-[444px] w-full max-w-[440px] flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] lg:h-[460px]"
           >
-            <div className="flex shrink-0 items-center border-b border-[#EDEBE9] px-3.5 py-2.5">
+            <div className="flex shrink-0 items-center border-b border-neutral-200 px-3.5 py-2.5">
               <TrooperLogo className="!h-5 sm:!h-5" />
             </div>
 
             <div ref={threadRef} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-hidden px-4 py-4">
               <div>
                 <div className="mb-1.5 flex items-center gap-2">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#E7E5E4] text-[10px] font-semibold text-[#57534E]">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-200 text-[10px] font-semibold text-neutral-600">
                     Y
                   </span>
-                  <span className="text-[13px] font-semibold text-[#1C1917]">You</span>
-                  <span className="text-[11px] text-[#A8A29E]">9:14</span>
+                  <span className="text-[13px] font-semibold text-neutral-900">You</span>
+                  <span className="text-[11px] text-neutral-400">9:14</span>
                 </div>
-                <p className="pl-8 text-[13px] leading-snug text-[#57534E]">{content.userAsk}</p>
+                <p className="pl-8 text-[13px] leading-snug text-neutral-600">{content.userAsk}</p>
               </div>
 
               <div>
                 <div className="mb-1.5 flex items-center gap-2">
-                  <img src="/images/cast/pip.svg" alt="" className="size-6 shrink-0 rounded-full bg-[#F5F5F4] object-contain" />
-                  <span className="text-[13px] font-semibold text-[#1C1917]">Trooper</span>
-                  <span className="inline-flex h-4 items-center rounded bg-[#F5F5F4] px-1.5 text-[9px] font-semibold text-[#1C1917]">
+                  <img src="/images/cast/pip.svg" alt="" className="size-6 shrink-0 rounded-full bg-neutral-100 object-contain" />
+                  <span className="text-[13px] font-semibold text-neutral-900">Trooper</span>
+                  <span className="inline-flex h-4 items-center rounded bg-neutral-100 px-1.5 text-[9px] font-semibold text-neutral-900">
                     Manager
                   </span>
-                  <span className="text-[11px] text-[#A8A29E]">9:14</span>
+                  <span className="text-[11px] text-neutral-400">9:14</span>
                 </div>
                 <div className="pl-8">
-                  <p className="text-[13px] leading-snug text-[#57534E]">{content.agentAck}</p>
+                  <p className="text-[13px] leading-snug text-neutral-600">{content.agentAck}</p>
                   <div className="mt-3 flex flex-col gap-3">
                     {content.steps.map((step) => (
                       <div key={step.title} className="flex items-start gap-2">
-                        <Check className="mt-0.5 size-3.5 shrink-0 text-[#325600]" strokeWidth={2.5} aria-hidden />
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-trooper-800" strokeWidth={2.5} aria-hidden />
                         <div className="min-w-0">
-                          <p className="text-[13px] font-medium leading-tight text-[#1C1917]">{step.title}</p>
-                          <p className="mt-0.5 text-[12px] leading-snug text-[#78716C]">{step.detail}</p>
+                          <p className="text-[13px] font-medium leading-tight text-neutral-900">{step.title}</p>
+                          <p className="mt-0.5 text-[12px] leading-snug text-neutral-500">{step.detail}</p>
                           {step.tags && step.tags.length > 0 ? (
                             <div className="mt-1.5 flex flex-wrap gap-1">
                               {step.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="inline-flex items-center rounded-md border border-[#E7E5E4] bg-[#FAF9F6] px-1.5 py-0.5 text-[11px] font-medium leading-none text-[#57534E]"
+                                  className="inline-flex items-center rounded-md border border-neutral-200 bg-canvas-warm px-1.5 py-0.5 text-[11px] font-medium leading-none text-neutral-600"
                                 >
                                   {tag}
                                 </span>
@@ -370,32 +370,32 @@ export default function OldStackComparison({ content, bgClass = 'bg-white' }: Pr
               </div>
 
               <div className="pl-8">
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-[#F5E6C8] bg-[#FFFBEB] px-3 py-2">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2">
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold leading-tight text-[#78350F]">{content.pendingTitle}</p>
-                    <p className="mt-1 text-[12px] leading-snug text-[#92400E]/80">{content.pendingDetail}</p>
+                    <p className="text-[13px] font-semibold leading-tight text-amber-900">{content.pendingTitle}</p>
+                    <p className="mt-1 text-[12px] leading-snug text-amber-800/80">{content.pendingDetail}</p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#f0f5e6] px-2 py-1 text-[11px] font-semibold text-[#325600]">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-trooper-50 px-2 py-1 text-[11px] font-semibold text-trooper-800">
                     <Check className="size-3" strokeWidth={2.5} aria-hidden />
                     Approved
                   </span>
                 </div>
-                <p className="mt-2 text-[13px] leading-snug text-[#1C1917]">{content.closingLine}</p>
+                <p className="mt-2 text-[13px] leading-snug text-neutral-900">{content.closingLine}</p>
               </div>
             </div>
 
-            <div className="shrink-0 border-t border-[#EDEBE9] px-3 pb-2.5 pt-2">
-              <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)]">
-                <p className="px-3 pb-1 pt-2.5 text-[13px] leading-snug text-[#A8A29E]">Send a follow-up</p>
+            <div className="shrink-0 border-t border-neutral-200 px-3 pb-2.5 pt-2">
+              <div className="rounded-2xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)]">
+                <p className="px-3 pb-1 pt-2.5 text-[13px] leading-snug text-neutral-400">Send a follow-up</p>
                 <div className="flex items-center justify-between gap-2 px-2 pb-2">
-                  <span className="inline-flex size-7 items-center justify-center rounded-lg border border-[#E7E5E4] text-[#78716C]">
+                  <span className="inline-flex size-7 items-center justify-center rounded-lg border border-neutral-200 text-neutral-500">
                     <Plus className="size-3.5" strokeWidth={1.75} aria-hidden />
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="inline-flex h-7 items-center rounded-lg border border-[#E7E5E4] bg-white px-2 text-[12px] font-medium text-[#525252]">
+                    <span className="inline-flex h-7 items-center rounded-lg border border-neutral-200 bg-white px-2 text-[12px] font-medium text-neutral-600">
                       Auto
                     </span>
-                    <span className="inline-flex size-7 items-center justify-center text-[#A8A29E]">
+                    <span className="inline-flex size-7 items-center justify-center text-neutral-400">
                       <Mic className="size-3.5" strokeWidth={1.75} aria-hidden />
                     </span>
                     <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#3f6b00] text-white">

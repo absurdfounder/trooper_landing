@@ -67,7 +67,7 @@ export function InboxUnifiedVisual() {
           Search
         </span>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col bg-[#FAF9F6]">
+      <div className="flex min-h-0 flex-1 flex-col bg-canvas-warm">
         {THREADS.map((t) => (
           <div
             key={t.name}
@@ -129,7 +129,7 @@ export function InboxComposeVisual() {
           Schedule →
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-3 bg-[#FAF9F6] p-3">
+      <div className="flex flex-1 flex-col gap-3 bg-canvas-warm p-3">
         <div className="rounded-xl bg-white p-3.5 ring-1 ring-stone-200/70">
           <div className="text-[11px] font-medium text-stone-400">Subject line</div>
           <div className="mt-1 text-[15px] font-semibold text-stone-900">
@@ -181,7 +181,7 @@ export function InboxCampaignVisual() {
           Active
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-3 bg-[#FAF9F6] p-3">
+      <div className="flex flex-1 flex-col gap-3 bg-canvas-warm p-3">
         <div className="flex items-stretch gap-2.5">
           <div className="flex-1 rounded-xl bg-white p-3 ring-1 ring-stone-200/70">
             <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wide text-stone-400">
@@ -241,7 +241,7 @@ export function InboxAutomationsVisual() {
           Welcome series, changelog digests, and follow-ups — set once, agents keep them running.
         </p>
       </div>
-      <div className="flex flex-1 flex-col items-center justify-center gap-0 bg-[#FAF9F6] px-4 py-5">
+      <div className="flex flex-1 flex-col items-center justify-center gap-0 bg-canvas-warm px-4 py-5">
         {steps.map((step, i) => (
           <div key={step.label} className="flex w-full max-w-[260px] flex-col items-center">
             <div

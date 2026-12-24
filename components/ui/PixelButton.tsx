@@ -44,18 +44,9 @@ interface ButtonProps extends BasePropsCommon, ButtonRest {
 type PixelButtonProps = AnchorProps | ButtonProps;
 
 /**
- * The site's one button: a double-shell bezel.
- *
- * An outer shell carries the gradient and 2px of padding; an inner face
- * carries its own border. That 2px reveal is what makes it read as a physical
- * control rather than a filled rectangle. See docs/design-system.md §6.
- *
- * This used to render stair-stepped clip-path polygons with ALL-CAPS mono
- * labels at `tracking-[0.14em]` — "GET STARTED", "DOWNLOAD FOR MAC". Uppercase
- * mono is ~30% wider than sentence case for the same word, reads as a terminal
- * prompt rather than an invitation, and the notched corners fought every
- * rounded surface around them. The name is kept because 53 call sites import
- * it and its API is unchanged; only the rendering moved.
+ * The site's one button: a flat pill. `dark` is the main action (ink on light pages,
+ * near-white on dark ones), `outline` the quiet one. The name is older than the look;
+ * it is kept because dozens of call sites import it.
  */
 
 type SizeSpec = {
@@ -71,9 +62,9 @@ const SIZE: Record<Size, SizeSpec> = {
 };
 
 type ToneStyles = {
-  /** Outer shell: the bezel edge. */
+  /** Colours of the button. */
   shell: string;
-  /** Inner face: the surface the label sits on. */
+  /** Extra classes for the label. */
   face: string;
 };
 
@@ -82,29 +73,29 @@ function resolveTone(variant: Variant, tone: Tone): ToneStyles {
   // inside a hairline ring. There is no third button on this site.
   if (variant === 'outline' || tone === 'light') {
     return {
-      shell: 'bg-white text-neutral-700 shadow-xs ring-1 ring-black/[0.08]',
-      face: 'border-none bg-transparent hover:bg-neutral-50',
+      shell: 'bg-white text-neutral-800 ring-1 ring-inset ring-black/[0.12] hover:bg-canvas-warm',
+      face: 'border-none',
     };
   }
 
   if (tone === 'brand') {
     return {
-      shell: 'bg-gradient-to-b from-trooper to-trooper-700 text-white',
-      face: 'border-white/20 bg-gradient-to-b from-trooper to-trooper',
+      shell: 'bg-trooper text-white hover:bg-trooper-600',
+      face: 'border-none',
     };
   }
 
   return {
-    shell: 'bg-gradient-to-b from-neutral-900 to-neutral-950 text-white',
-    face: 'border-neutral-700/80 bg-gradient-to-b from-neutral-900 to-neutral-900',
+    shell: 'btn-ink',
+    face: 'border-none',
   };
 }
 
 function buildShellClass(shellTone: string, className?: string, disabled?: boolean) {
   const wantsFullWidth = className?.includes('w-full');
   return [
-    'group relative flex select-none rounded-[10px] p-0.5',
-    'transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]',
+    'group relative flex select-none rounded-full',
+    'transition-colors duration-200',
     wantsFullWidth ? '' : 'w-fit',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
     shellTone,
@@ -135,7 +126,7 @@ export default function PixelButton(props: PixelButtonProps) {
 
   const faceClassName = [
     'flex h-full w-full items-center justify-center gap-2 whitespace-nowrap',
-    'rounded-[8px] border font-semibold leading-none transition-colors duration-200',
+    'rounded-full border font-semibold leading-none transition-colors duration-200',
     sizing.face,
     toneStyles.face,
     labelClassNameProp,

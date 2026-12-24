@@ -155,35 +155,55 @@ const resourceSections = [
   },
 ] satisfies { label: string; items: NavItem[] }[]
 
+/** The header shows the features people ask about first. The footer lists every page. */
+const HEADER_FEATURES = [
+  '/features/ai-workforce',
+  '/features/task-execution',
+  '/features/persistent-memory',
+  '/features/browser-control',
+  '/features/github-integration',
+  '/features/inbox',
+  '/channels',
+  '/buddy-personal-assistant',
+  '/self-host',
+]
+const headerFeatureItems = HEADER_FEATURES.flatMap((href) => featureNavItems.filter((item) => item.href === href))
+
+const librarySections = [
+  { label: 'Plugins', items: pluginNavItems.slice(0, 4) },
+  { label: 'Skills', items: skillCategories.slice(0, 4) },
+  { label: 'Loops', items: loopCategories.slice(0, 4) },
+  {
+    label: 'Browse all',
+    items: [
+      { href: '/plugin', title: 'All plugins', description: 'Apps your agents can use', icon: Zap, iconColor: 'text-emerald-700', bgColor: 'bg-emerald-100' },
+      { href: '/integration', title: 'All skills', description: 'Thousands, built by the community', icon: Puzzle, iconColor: 'text-violet-700', bgColor: 'bg-violet-100' },
+      { href: '/loops', title: 'All loops', description: 'Reusable, with clear finish lines', icon: Repeat, iconColor: 'text-blue-700', bgColor: 'bg-blue-100' },
+    ],
+  },
+] satisfies { label: string; items: NavItem[] }[]
+
 export const headerDropdownGroups = [
   {
-    key: 'features', label: 'Features', variant: 'features', items: featureNavItems,
-    footerText: `Explore all ${featureNavItems.length} platform capabilities.`, footerLabel: 'Start here', footerHref: '/features/ai-workforce',
+    key: 'features', label: 'Features', variant: 'features', items: headerFeatureItems,
+    footerText: 'New to Trooper?', footerLabel: 'Start here', footerHref: '/features/ai-workforce',
   },
   {
-    key: 'plugins', label: 'Plugins', variant: 'catalog', items: pluginNavItems,
-    footerText: 'Apps your agents can use.', footerLabel: 'Browse plugins', footerHref: '/plugin',
+    key: 'library', label: 'Library', variant: 'resources', sections: librarySections,
+    items: librarySections.flatMap((section) => section.items),
+    footerText: 'Plugins, skills and loops your agents can use.', footerLabel: 'Browse plugins', footerHref: '/plugin',
+  },
+  {
+    key: 'teams', label: 'Teams', variant: 'catalog', items: teamNavItems.filter((item) => item.href !== '/industries').slice(0, 10),
+    footerText: 'Trooper by role and industry.', footerLabel: 'All industries', footerHref: '/industries',
   },
   {
     key: 'guides', label: 'Guides', variant: 'resources', sections: resourceSections,
     items: resourceSections.flatMap((section) => section.items),
-    footerText: 'Guides to get started and comparisons to choose well.', footerLabel: 'All comparisons', footerHref: '/alternatives',
-  },
-  {
-    key: 'skills', label: 'Skills', variant: 'catalog', items: skillCategories,
-    footerText: 'Browse thousands of community-built skills.', footerLabel: 'All skills', footerHref: '/integration',
-  },
-  {
-    key: 'loops', label: 'Loops', variant: 'catalog', items: loopCategories,
-    footerText: 'Reusable loops, with clear checks and finish lines.', footerLabel: 'All loops', footerHref: '/loops',
-  },
-  {
-    key: 'teams', label: 'For Teams', variant: 'catalog', items: teamNavItems,
-    footerText: 'Explore Trooper teams by role and industry.', footerLabel: 'All teams', footerHref: '/industries',
+    footerText: 'Get started, and compare your options.', footerLabel: 'All comparisons', footerHref: '/alternatives',
   },
 ] satisfies readonly HeaderDropdownGroup[]
 
 export const headerDirectLinks = [
-  { href: '/resellers', label: 'Resellers' },
   { href: '/pricing', label: 'Pricing' },
 ] as const

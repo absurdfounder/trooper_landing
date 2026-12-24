@@ -6,58 +6,23 @@ import Link from 'next/link';
 import { getFaviconUrl } from '@/lib/favicon';
 import {
   Twitter,
-  Linkedin,
-  Youtube,
   Github,
-  Users,
-  CheckCircle,
-  Brain,
-  Globe,
-  Terminal,
-  Mail,
-  Puzzle,
-  Network,
-  Zap,
-  BarChart3,
 } from 'lucide-react';
 
 const GITHUB_CORE_URL = 'https://github.com/Trooper-AI/trooper-core';
 
-type SocialItem =
-  | {
-      label: string;
-      href: string;
-      icon: typeof Github;
-      enabled: true;
-    }
-  | {
-      label: string;
-      icon: typeof Github;
-      enabled: false;
-    };
+type SocialItem = { label: string; href: string; icon: typeof Github };
 
 const FOOTER_SOCIALS: SocialItem[] = [
   {
     label: 'GitHub',
     href: GITHUB_CORE_URL,
     icon: Github,
-    enabled: true,
   },
   {
     label: 'Twitter (X)',
     href: 'https://twitter.com/absurdfounder',
     icon: Twitter,
-    enabled: true,
-  },
-  {
-    label: 'LinkedIn',
-    icon: Linkedin,
-    enabled: false,
-  },
-  {
-    label: 'YouTube',
-    icon: Youtube,
-    enabled: false,
   },
 ];
 
@@ -65,7 +30,6 @@ type LinkItem = {
   label: string;
   href: string;
   external?: boolean;
-  icon?: React.ReactNode;
 };
 
 type CellGroup = {
@@ -86,23 +50,23 @@ const featureColumn: FooterColumn = {
     {
       heading: 'Features',
       links: [
-        { label: 'AI Workforce', href: '/features/ai-workforce', icon: <Users className="h-3.5 w-3.5 text-ok-600" /> },
-        { label: 'GitHub Integration', href: '/features/github-integration', icon: <Github className="h-3.5 w-3.5 text-orange-500" /> },
-        { label: 'Task Execution', href: '/features/task-execution', icon: <CheckCircle className="h-3.5 w-3.5 text-yellow-500" /> },
-        { label: 'Persistent Memory', href: '/features/persistent-memory', icon: <Brain className="h-3.5 w-3.5 text-green-500" /> },
-        { label: 'Browser Control', href: '/features/browser-control', icon: <Globe className="h-3.5 w-3.5 text-ok-600" /> },
-        { label: 'System Access', href: '/features/system-access', icon: <Terminal className="h-3.5 w-3.5 text-indigo-500" /> },
-        { label: 'Email & Communication', href: '/features/email-automation', icon: <Mail className="h-3.5 w-3.5 text-violet-500" /> },
-        { label: 'Powerful Inbox', href: '/features/inbox', icon: <Mail className="h-3.5 w-3.5 text-sky-500" /> },
-        { label: 'Chat Anywhere', href: '/features/chat-interfaces', icon: <Mail className="h-3.5 w-3.5 text-green-500" /> },
-        { label: 'Messaging Channels', href: '/channels', icon: <Mail className="h-3.5 w-3.5 text-blue-500" /> },
-        { label: 'Skills & Plugins', href: '/features/skills-plugins', icon: <Puzzle className="h-3.5 w-3.5 text-pink-500" /> },
-        { label: 'Multi-Agent Teams', href: '/features/multi-agent-collaboration', icon: <Network className="h-3.5 w-3.5 text-cyan-500" /> },
-        { label: 'Plugin Integrations', href: '/plugin', icon: <Zap className="h-3.5 w-3.5 text-purple-500" /> },
-        { label: 'OpenClaw Skills', href: '/integration', icon: <Puzzle className="h-3.5 w-3.5 text-violet-500" /> },
-        { label: 'Agent Loops', href: '/loops', icon: <Zap className="h-3.5 w-3.5 text-ok-600" /> },
-        { label: 'Self-host', href: '/self-host', icon: <Terminal className="h-3.5 w-3.5 text-stone-500" /> },
-        { label: 'Benchmarks', href: '/benchmarks', icon: <BarChart3 className="h-3.5 w-3.5 text-amber-600" /> },
+        { label: 'AI Workforce', href: '/features/ai-workforce' },
+        { label: 'GitHub Integration', href: '/features/github-integration' },
+        { label: 'Task Execution', href: '/features/task-execution' },
+        { label: 'Persistent Memory', href: '/features/persistent-memory' },
+        { label: 'Browser Control', href: '/features/browser-control' },
+        { label: 'System Access', href: '/features/system-access' },
+        { label: 'Email & Communication', href: '/features/email-automation' },
+        { label: 'Powerful Inbox', href: '/features/inbox' },
+        { label: 'Chat Anywhere', href: '/features/chat-interfaces' },
+        { label: 'Messaging Channels', href: '/channels' },
+        { label: 'Skills & Plugins', href: '/features/skills-plugins' },
+        { label: 'Multi-Agent Teams', href: '/features/multi-agent-collaboration' },
+        { label: 'Plugin Integrations', href: '/plugin' },
+        { label: 'OpenClaw Skills', href: '/integration' },
+        { label: 'Agent Loops', href: '/loops' },
+        { label: 'Self-host', href: '/self-host' },
+        { label: 'Benchmarks', href: '/benchmarks' },
       ],
     },
     {
@@ -125,15 +89,10 @@ const productColumn: FooterColumn = {
       links: [
         { label: 'How it works', href: '/' },
         { label: 'Buddy', href: '/buddy-personal-assistant' },
-        { label: 'Plugin Integrations', href: '/plugin' },
-        { label: 'OpenClaw Skills', href: '/integration' },
-        { label: 'Agent Loops', href: '/loops' },
         { label: 'Pricing', href: '/pricing' },
         { label: 'Resellers', href: '/resellers' },
         { label: 'Changelog', href: 'https://app.trooper.so/changelog', external: true },
         { label: 'Download', href: '/download' },
-        { label: 'Self-host', href: '/self-host' },
-        { label: 'Benchmarks', href: '/benchmarks' },
         { label: 'Dashboard', href: 'https://app.trooper.so', external: true },
       ],
     },
@@ -149,7 +108,6 @@ const productColumn: FooterColumn = {
         { label: 'Affiliate', href: '/affiliate' },
         { label: 'Documentation', href: 'https://docs.openclaw.ai', external: true },
         { label: 'Blog', href: 'https://app.trooper.so/blog', external: true },
-        { label: 'Changelog', href: 'https://app.trooper.so/changelog', external: true },
       ],
     },
   ],
@@ -180,7 +138,6 @@ function LinkList({ links }: { links: LinkItem[] }) {
           'group flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink';
         const content = (
           <>
-            {l.icon ? <span className="shrink-0">{l.icon}</span> : null}
             <span>{l.label}</span>
           </>
         );
@@ -259,20 +216,6 @@ export default function Footer() {
             <ul className="mt-auto space-y-1.5 pt-2">
               {FOOTER_SOCIALS.map((item) => {
                 const Icon = item.icon;
-                if (!item.enabled) {
-                  return (
-                    <li key={item.label}>
-                      <span
-                        className="flex cursor-not-allowed items-center gap-2 text-sm text-ink-faint/70"
-                        aria-disabled="true"
-                        title="Coming soon"
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                        <span>{item.label}</span>
-                      </span>
-                    </li>
-                  );
-                }
                 return (
                   <li key={item.label}>
                     <a

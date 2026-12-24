@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Header from '@/components/ui/header';
 import BenchmarksView from '@/components/benchmarks/BenchmarksView';
+import OptimizeAgentsSection from '@/components/OptimizeAgentsSection';
+import SectionShell from '@/components/ui/SectionShell';
 import { buildPageMetadata } from '@/lib/og/buildMetadata';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -17,6 +19,9 @@ export default function BenchmarksPage() {
     <div className="bg-canvas">
       <Header />
       <BenchmarksView />
+      <SectionShell rhythm>
+        <OptimizeAgentsSection />
+      </SectionShell>
     </div>
   );
 }

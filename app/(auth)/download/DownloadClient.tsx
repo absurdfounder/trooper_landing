@@ -82,7 +82,7 @@ function PrimaryDownloadCta() {
     >
       <PlatformIcon
         src={download.iconSrc}
-        className="h-4 w-4 object-contain brightness-0 invert"
+        className="h-4 w-4 object-contain btn-ink-mark"
       />
       Download macOS app
     </Link>

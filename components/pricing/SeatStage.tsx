@@ -50,7 +50,7 @@ function KeyMark({ name, src }: { name: string; src: string }) {
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap">
       {/* eslint-disable-next-line @next/next/no-img-element -- brand mark beside the name */}
-      <img src={src} alt="" width={16} height={16} className="size-4" />
+      <img src={src} alt="" width={16} height={16} className={`size-4${name === 'ChatGPT' ? ' theme-invert' : ''}`} />
       {name}
     </span>
   );

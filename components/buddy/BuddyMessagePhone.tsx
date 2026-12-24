@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { Check, ChevronLeft, ChevronRight, Mic, Signal, Wifi } from 'lucide-react'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -81,7 +82,7 @@ function PhoneChrome({ children }: { children: ReactNode }) {
           background: 'linear-gradient(160deg, #e8e8ea 0%, #a1a1a6 40%, #3a3a3c 100%)',
         }}
       >
-        <div className="relative aspect-[9/19.4] w-full overflow-hidden rounded-[2.15rem] bg-white sm:rounded-[2.5rem]">
+        <div className="keep-light relative aspect-[9/19.4] w-full overflow-hidden rounded-[2.15rem] bg-white sm:rounded-[2.5rem]">
           <div
             className="pointer-events-none absolute left-1/2 top-[10px] z-30 h-[22px] w-[88px] -translate-x-1/2 rounded-full bg-black shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:top-[12px] sm:h-[26px] sm:w-[100px]"
             aria-hidden

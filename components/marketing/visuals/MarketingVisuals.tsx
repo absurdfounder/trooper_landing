@@ -69,7 +69,7 @@ function DidList({
   items: { icon?: ReactNode; label: string; done?: boolean; held?: boolean }[];
 }) {
   return (
-    <div className="rounded-xl bg-[#FAF9F6] p-3.5 ring-1 ring-stone-200/60">
+    <div className="rounded-xl bg-canvas-warm p-3.5 ring-1 ring-stone-200/60">
       <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
         <Check size={12} className="text-trooper" />
         {title}
@@ -116,7 +116,7 @@ export function CanvasBoardVisual() {
           Brief, preview, and notes sit together so you decide once — instead of chasing files.
         </p>
       </div>
-      <div className="grid flex-1 grid-cols-1 gap-3 bg-[#FAF9F6] p-3 sm:grid-cols-2">
+      <div className="grid flex-1 grid-cols-1 gap-3 bg-canvas-warm p-3 sm:grid-cols-2">
         <AppDocPanel filename="Brief" badge="draft">
           <p className="mb-2 font-semibold text-neutral-900">Mission brief</p>
           <p className="mb-1">- Context loaded from org memory</p>
@@ -131,7 +131,7 @@ export function CanvasBoardVisual() {
               title="Preview"
               compact
             >
-              <div className="flex h-[100px] items-center justify-center bg-[#FAF9F6] text-[12px] text-stone-500">
+              <div className="flex h-[100px] items-center justify-center bg-canvas-warm text-[12px] text-stone-500">
                 Preview attached
               </div>
             </DemoBrowserFrame>
@@ -182,7 +182,7 @@ export function CampaignPipelineVisual() {
           </div>
         ))}
       </div>
-      <div className="grid flex-1 grid-cols-3 gap-2 bg-[#FAF9F6] p-3">
+      <div className="grid flex-1 grid-cols-3 gap-2 bg-canvas-warm p-3">
         <div className="overflow-hidden rounded-lg ring-1 ring-stone-200/70">
           <DemoBrowserFrame
             src={assetPath('marketing', 'campaign.html')}
@@ -231,7 +231,7 @@ export function SalesPipelineVisual() {
           </div>
         ))}
       </div>
-      <div className="flex-1 space-y-3 bg-[#FAF9F6] p-3">
+      <div className="flex-1 space-y-3 bg-canvas-warm p-3">
         <div className="rounded-xl bg-white p-3.5 ring-1 ring-stone-200/70">
           <div className="mb-2 flex items-center gap-2">
             <DemoFavicon domain="linkedin.com" size={16} rounded="sm" />
@@ -330,7 +330,7 @@ export function LegalReviewVisual() {
           First-pass summary and redline are drafted. Nothing leaves until you sign off.
         </p>
       </div>
-      <div className="grid flex-1 grid-cols-1 gap-3 bg-[#FAF9F6] p-3 sm:grid-cols-2">
+      <div className="grid flex-1 grid-cols-1 gap-3 bg-canvas-warm p-3 sm:grid-cols-2">
         <AppDocPanel filename="MSA redline" badge="14 flags">
           <p className="mb-2 font-semibold text-neutral-900">Review summary</p>
           <p className="mb-1">- 14 clauses vs playbook</p>
@@ -430,7 +430,7 @@ export function EngineeringIncidentVisual() {
 export function MessagingRoutingVisual() {
   return (
     <VignetteChrome label="channels">
-      <div className="flex flex-1 flex-col items-stretch justify-center gap-4 bg-[#FAF9F6] p-4">
+      <div className="flex flex-1 flex-col items-stretch justify-center gap-4 bg-canvas-warm p-4">
         <div className="flex flex-wrap items-center justify-center gap-2">
           {['Telegram', 'Discord', 'Signal', 'iMessage'].map((ch) => (
             <span
@@ -472,7 +472,7 @@ export function EmailRoutingVisual() {
         </h4>
         <div className="mt-1 text-[12px] text-stone-400">Due Friday EOD</div>
       </div>
-      <div className="flex-1 space-y-3 bg-[#FAF9F6] p-3">
+      <div className="flex-1 space-y-3 bg-canvas-warm p-3">
         <div className="rounded-xl bg-white p-3.5 ring-1 ring-stone-200/70">
           <div className="text-[11px] font-medium uppercase tracking-wide text-stone-400">
             Draft response
@@ -508,7 +508,7 @@ export function DesignPipelineVisual() {
           Hero, carousel, and token updates gathered for review.
         </p>
       </div>
-      <div className="flex flex-1 flex-col gap-3 bg-[#FAF9F6] p-3">
+      <div className="flex flex-1 flex-col gap-3 bg-canvas-warm p-3">
         <div className="grid grid-cols-3 gap-2">
           <div className="flex h-24 items-end rounded-xl bg-gradient-to-br from-violet-100 to-white p-2.5 text-[12px] font-semibold text-stone-700 ring-1 ring-stone-200/70">
             Hero mockup
@@ -548,7 +548,7 @@ export function SupportQueueVisual() {
           Reply drafted from the knowledge base — held for a human send.
         </h4>
       </div>
-      <div className="grid flex-1 grid-cols-1 gap-3 bg-[#FAF9F6] p-3 sm:grid-cols-2">
+      <div className="grid flex-1 grid-cols-1 gap-3 bg-canvas-warm p-3 sm:grid-cols-2">
         <div className="space-y-2">
           {['Classified as billing session', 'Matched reset guide in KB', 'Reply draft held'].map(
             (line, i) => (
@@ -595,7 +595,7 @@ export function FinanceCloseVisual() {
           Ledger pull and variance notes prepared. Nothing posts until you approve.
         </p>
       </div>
-      <div className="grid flex-1 grid-cols-1 gap-3 bg-[#FAF9F6] p-3 sm:grid-cols-2">
+      <div className="grid flex-1 grid-cols-1 gap-3 bg-canvas-warm p-3 sm:grid-cols-2">
         <AppDiffCard path="recon-variance.diff" additions={1} deletions={1} lines={RECON_DIFF} />
         <DidList
           title="Close progress"
@@ -634,7 +634,7 @@ export function BdPipelineVisual() {
           </div>
         ))}
       </div>
-      <div className="flex-1 space-y-3 bg-[#FAF9F6] p-3">
+      <div className="flex-1 space-y-3 bg-canvas-warm p-3">
         <div className="rounded-xl bg-white p-3.5 ring-1 ring-stone-200/70">
           <div className="mb-2 flex items-center gap-2">
             <DemoFavicon domain="stripe.com" size={16} rounded="sm" />
@@ -686,7 +686,7 @@ export function ResearchIntelVisual() {
           ))}
         </div>
       </div>
-      <div className="bg-[#FAF9F6] p-3">
+      <div className="bg-canvas-warm p-3">
         <DidList
           items={[
             { label: 'Competitor pricing captured', done: true },
@@ -738,7 +738,7 @@ export function PrCommsVisual() {
           Series A announcement pack — draft ready for your edit.
         </h4>
       </div>
-      <div className="grid flex-1 grid-cols-1 gap-3 bg-[#FAF9F6] p-3 sm:grid-cols-2">
+      <div className="grid flex-1 grid-cols-1 gap-3 bg-canvas-warm p-3 sm:grid-cols-2">
         <AppDocPanel filename="Press release" badge="draft">
           <p className="mb-2 font-semibold text-neutral-900">Announcement</p>
           <p className="mb-1">- Release drafted</p>
@@ -782,7 +782,7 @@ export function GrowthExperimentsVisual() {
           <div className="text-3xl font-semibold tabular-nums text-trooper-900">5.8%</div>
         </div>
       </div>
-      <div className="bg-[#FAF9F6] p-3">
+      <div className="bg-canvas-warm p-3">
         <DidList
           items={[
             { label: 'Funnel metrics pulled', done: true },
@@ -806,7 +806,7 @@ export function BrowserSerpVisual() {
           Sources stay attached so the brief is evidence, not guesswork.
         </p>
       </div>
-      <div className="flex flex-1 flex-col gap-3 bg-[#FAF9F6] p-3">
+      <div className="flex flex-1 flex-col gap-3 bg-canvas-warm p-3">
         <div className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-stone-200/70">
           <DemoBrowserFrame
             addressUrl="google.com/search?q=ai+ops+platform+pricing"
@@ -850,7 +850,7 @@ export function LaunchOpsVisual() {
           Launch day workstreams — Product Hunt, press, and social together.
         </h4>
       </div>
-      <div className="flex flex-1 flex-col gap-3 bg-[#FAF9F6] p-3">
+      <div className="flex flex-1 flex-col gap-3 bg-canvas-warm p-3">
         <div className="grid grid-cols-3 gap-2">
           {['Product Hunt', 'Press wire', 'Social cut'].map((lane) => (
             <div

@@ -3,7 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import {
   ArrowRight,
   Check,
@@ -335,7 +336,7 @@ function ImessageScreen({ play }: { play: boolean }) {
   const visibleMessages = CHAT_SCRIPT.slice(0, visibleCount);
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white font-[system-ui] text-neutral-900">
+    <div className="keep-light flex h-full min-h-0 flex-col bg-white font-[system-ui] text-neutral-900">
       <StatusBar />
 
       {/* Nav — matches real Messages: back circle, avatar + blue name pill, FaceTime */}
@@ -729,7 +730,7 @@ export default function MobileChannelsSection() {
 
   return (
     <section className="relative overflow-visible bg-canvas">
-      <div className="rail overflow-visible border-t border-[var(--color-line)] py-9 sm:py-16 lg:py-20">
+      <div className="rail overflow-visible py-9 sm:py-16 lg:py-20">
         <div className="grid items-start gap-8 lg:grid-cols-2 lg:items-center lg:gap-10 xl:gap-14">
           <div className="w-full min-w-0 text-left">
             <h2 className="h2-section text-balance">
@@ -759,7 +760,7 @@ export default function MobileChannelsSection() {
                     src={ios.iconSrc}
                     alt=""
                     aria-hidden
-                    className="h-4 w-4 object-contain brightness-0 invert"
+                    className="h-4 w-4 object-contain btn-ink-mark"
                   />
                   {ios.label}
                 </span>
@@ -773,7 +774,7 @@ export default function MobileChannelsSection() {
               >
                 <span className="inline-flex items-center gap-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={android.iconSrc} alt="" aria-hidden className="h-4 w-4 object-contain" />
+                  <img src={android.iconSrc} alt="" aria-hidden className="theme-invert h-4 w-4 object-contain" />
                   {android.label}
                 </span>
               </PixelButton>

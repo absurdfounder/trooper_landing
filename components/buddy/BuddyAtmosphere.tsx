@@ -5,7 +5,7 @@
 export default function BuddyAtmosphere() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[#f3f1eb]" />
+      <div className="absolute inset-0 bg-canvas-warm" />
 
       {/* Soft-focus coast — scaled + blurred so grain reads as atmosphere, not noise */}
       <div
@@ -14,7 +14,7 @@ export default function BuddyAtmosphere() {
           backgroundImage: 'url(/images/buddy/coast.webp)',
           backgroundSize: 'cover',
           backgroundPosition: '68% 40%',
-          filter: 'blur(10px) saturate(0.95) brightness(1.06)',
+          filter: 'blur(10px) saturate(0.95) brightness(var(--photo-light))',
         }}
       />
 
@@ -23,10 +23,10 @@ export default function BuddyAtmosphere() {
         className="absolute inset-y-0 left-0 w-full lg:w-[55%] lg:max-w-[680px]"
         style={{
           background:
-            'linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.94) 48%, rgba(255,255,255,0.35) 82%, transparent 100%)',
+            'linear-gradient(90deg, rgb(var(--c-surface)) 0%, rgb(var(--c-surface) / 0.94) 48%, rgb(var(--c-surface) / 0.35) 82%, transparent 100%)',
         }}
       />
-      <div className="absolute inset-0 bg-white/60 lg:hidden" />
+      <div className="absolute inset-0 bg-white/[0.6] lg:hidden" />
 
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent" />
 
@@ -34,7 +34,7 @@ export default function BuddyAtmosphere() {
       <div
         className="absolute inset-x-0 bottom-0 h-[55%]"
         style={{
-          background: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 45%, #fff 82%)',
+          background: 'linear-gradient(180deg, rgb(var(--c-surface) / 0) 0%, rgb(var(--c-surface) / 0.65) 45%, rgb(var(--c-surface)) 82%)',
         }}
       />
     </div>

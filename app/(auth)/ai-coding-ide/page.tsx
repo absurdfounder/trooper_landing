@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Header from '@/components/ui/header';
+import HeroSky from '@/components/ui/HeroSky';
 import SectionShell from '@/components/ui/SectionShell';
 import PixelButton from '@/components/ui/PixelButton';
 import { codingHubMeta, codingToolComparison } from '@/lib/alternativeContent';
@@ -33,10 +34,12 @@ function NameLink({ href, children }: { href: string; children: string }) {
 
 export default function AiCodingIdePage() {
   return (
-    <div className="marketing-subpage-hero trooper-hero">
-      <Header dark darkOnLoad />
+    <>
+      <Header overHero />
+      <div className="marketing-subpage-hero trooper-hero">
+      <HeroSky />
       <section className="max-w-7xl mx-auto">
-        <div className="page-hero-padding px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-10">
           <h1 className="font-funneldisplay text-3xl sm:text-4xl md:text-[2.5rem] tracking-tight text-slate-900 max-w-3xl">
             AI coding IDEs, including the free ones
           </h1>
@@ -59,6 +62,7 @@ export default function AiCodingIdePage() {
           </div>
         </div>
       </section>
+      </div>
 
       <SectionShell eyebrow="The editors" eyebrowNumber="02" bgClass="bg-white">
         <div className="px-4 sm:px-6 lg:px-8 pt-2 pb-16">
@@ -93,6 +97,6 @@ export default function AiCodingIdePage() {
       </SectionShell>
 
       <MarketingSubpageTail />
-    </div>
+    </>
   );
 }

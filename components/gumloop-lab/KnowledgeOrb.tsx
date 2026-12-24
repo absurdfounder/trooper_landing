@@ -14,9 +14,9 @@ import {
   useInView,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useSpring,
 } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { DemoFavicon } from '@trooper/demo';
 
 /**
@@ -408,7 +408,7 @@ export default function KnowledgeOrb() {
             width: '77.27272727272727%',
             height: '77.27272727272727%',
             background:
-              'radial-gradient(circle at 31% 25%, color-mix(in srgb, #fff 96%, transparent) 0%, color-mix(in srgb, #fff 64%, transparent) 27%, color-mix(in srgb, #fff 32%, transparent) 58%, color-mix(in srgb, #fff 12%, transparent) 100%)',
+              'radial-gradient(circle at 31% 25%, color-mix(in srgb, var(--orb-light, #fff) 96%, transparent) 0%, color-mix(in srgb, var(--orb-light, #fff) 64%, transparent) 27%, color-mix(in srgb, var(--orb-light, #fff) 32%, transparent) 58%, color-mix(in srgb, var(--orb-light, #fff) 12%, transparent) 100%)',
             boxShadow:
               'inset 0 -12px 20px -18px rgba(0,0,0,0.08), 0 2px 8px -6px rgba(0,0,0,0.1), 0 14px 28px -24px rgba(0,0,0,0.12)',
           }}

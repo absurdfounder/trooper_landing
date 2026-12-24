@@ -280,7 +280,7 @@ function OrgVisual({ focused }: { focused: boolean }) {
     <div className="relative h-[380px] overflow-hidden bg-white sm:h-[420px] lg:h-[460px]">
       <div className="flex h-full min-h-0 flex-col sm:flex-row">
         {/* Mobile: horizontal agent tabs — sidebar would crush the content pane. */}
-        <div className="flex shrink-0 gap-1 overflow-x-auto border-b border-black/[0.06] bg-[#f6f7f8] px-2 py-2 scrollbar-hide sm:hidden">
+        <div className="flex shrink-0 gap-1 overflow-x-auto border-b border-black/[0.06] bg-canvas-warm px-2 py-2 scrollbar-hide sm:hidden">
           {ORG_AGENT_PAGES.map((p) => {
             const active = p.id === tab;
             return (
@@ -303,7 +303,7 @@ function OrgVisual({ focused }: { focused: boolean }) {
           })}
         </div>
 
-        <aside className="hidden w-[68px] shrink-0 flex-col items-stretch gap-1 overflow-hidden border-r border-black/[0.06] bg-[#f6f7f8] p-1.5 sm:flex sm:w-[72px]">
+        <aside className="hidden w-[68px] shrink-0 flex-col items-stretch gap-1 overflow-hidden border-r border-black/[0.06] bg-canvas-warm p-1.5 sm:flex sm:w-[72px]">
           {ORG_AGENT_PAGES.map((p) => {
             const active = p.id === tab;
             return (
@@ -351,7 +351,7 @@ function OrgVisual({ focused }: { focused: boolean }) {
           </div>
 
           <div className="mt-5 space-y-3">
-            <div className="rounded-xl bg-[#f4f4f5] px-3.5 py-2.5">
+            <div className="rounded-xl bg-canvas-warm px-3.5 py-2.5">
               <p className="text-[11px] font-medium text-neutral-500">{page.askWho}</p>
               <p className="mt-0.5 text-[13px] leading-snug text-neutral-800">{page.ask}</p>
             </div>
@@ -618,7 +618,7 @@ function MemoryVisual({ focused }: { focused: boolean }) {
       <div className="flex min-h-0 flex-1 flex-col px-3 py-3 sm:px-4">
         <div className="relative mb-3 shrink-0">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-neutral-400" />
-          <div className="flex h-9 items-center rounded-xl border border-black/[0.08] bg-[#fafafa] pl-9 pr-3 text-[12px]">
+          <div className="flex h-9 items-center rounded-xl border border-black/[0.08] bg-canvas-warm pl-9 pr-3 text-[12px]">
             <span className={query ? 'text-neutral-800' : 'text-neutral-400'}>
               {query || 'Search memories…'}
             </span>
@@ -852,7 +852,7 @@ function ScreenContextVisual({ focused }: { focused: boolean }) {
     <div className="relative flex h-[22rem] w-full min-w-0 flex-col overflow-x-clip overflow-y-visible sm:h-[26rem] lg:overflow-visible">
       {/* Cool canvas stage — monochrome like Gumloop product frames, not olive wash */}
       <div
-        className="absolute inset-0 overflow-hidden bg-[#f3f4f6]"
+        className="absolute inset-0 overflow-hidden bg-canvas-warm"
         style={{
           backgroundImage: `
             linear-gradient(180deg, #fafafa 0%, #f3f4f6 55%, #e8eaed 100%),
@@ -1060,7 +1060,7 @@ function ScreenContextVisual({ focused }: { focused: boolean }) {
  * matrix fade. Full product screens render flush in the soft-crop panel.
  */
 const PixelFramedVisual = ({ children }: { children: ReactNode }) => (
-  <div className="relative flex min-h-[320px] flex-col overflow-hidden bg-[#f3f4f6] sm:min-h-[360px] lg:min-h-[400px]">
+  <div className="relative flex min-h-[320px] flex-col overflow-hidden bg-canvas-warm sm:min-h-[360px] lg:min-h-[400px]">
     <div className="relative z-10 flex flex-1 items-center justify-center p-3 sm:p-4 lg:p-5">
       <div className="w-full max-w-[min(100%,32rem)]">{children}</div>
     </div>
@@ -1179,10 +1179,10 @@ const cards: CapabilityCard[] = [
 
 /**
  * Capability rows (orgs, action, memory, workflows, screen context, video
- * editor): typed ask → green reply, product frame beside. One scroll-focus
- * dims every other row.
+ * editor): typed ask → green reply, product frame beside. The row nearest the
+ * reading line plays its animation. `limit` shows only the first few.
  */
-export default function OldWays() {
+export default function OldWays({ limit }: { limit?: number }) {
   const rowRefs = useRef<Array<HTMLElement | null>>([]);
   const activeRef = useRef(-1);
   // -1: nothing measured yet; -2: reduced motion (all rows stay fully on).
@@ -1261,9 +1261,8 @@ export default function OldWays() {
 
   return (
     <div className="flex flex-col gap-10 sm:gap-16 lg:gap-24">
-      {cards.map((card, i) => {
+      {cards.slice(0, limit).map((card, i) => {
         const visualFirst = i % 2 === 1;
-        const dimmed = active >= 0 && i !== active;
         const focused = active === i || active === -2;
         const Visual = card.Visual;
         return (
@@ -1272,15 +1271,7 @@ export default function OldWays() {
             ref={(el) => {
               rowRefs.current[i] = el;
             }}
-            className={[
-              'grid min-w-0 max-lg:overflow-x-clip items-center gap-6 transition-[opacity,filter,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-2 lg:gap-12',
-              // Soft fade on mobile (no blur); desktop keeps the stronger stage light.
-              dimmed
-                ? 'opacity-[0.45] max-lg:opacity-[0.55] lg:opacity-[0.42]'
-                : 'opacity-100',
-            ]
-              .filter(Boolean)
-              .join(' ')}
+            className="grid min-w-0 items-center gap-6 max-lg:overflow-x-clip lg:grid-cols-2 lg:gap-12"
           >
             <div
               className={`flex min-w-0 flex-col lg:max-w-md lg:justify-self-center ${
@@ -1325,7 +1316,7 @@ export default function OldWays() {
                           alt=""
                           aria-hidden
                           className={`h-4 w-4 object-contain ${
-                            card.ctaIcon.invert ? 'brightness-0 invert' : ''
+                            card.ctaIcon.invert ? 'btn-ink-mark' : ''
                           }`}
                         />
                         {card.cta.label}

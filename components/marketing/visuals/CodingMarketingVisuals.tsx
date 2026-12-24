@@ -126,7 +126,7 @@ export function CodingHarnessVisual() {
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 bg-[#FAF9F6] px-3.5 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 bg-canvas-warm px-3.5 py-2">
         <span className="font-mono text-[11px] text-stone-500">
           One ticket · three coding CLIs
         </span>
@@ -159,7 +159,7 @@ export function CodingBoardVisual() {
         </h4>
       </div>
 
-      <div className="flex-1 space-y-3 bg-[#FAF9F6] p-3">
+      <div className="flex-1 space-y-3 bg-canvas-warm p-3">
         <AppDiffCard path="src/parser.ts" additions={5} deletions={1} lines={PARSER_DIFF} />
         <div className="flex items-center gap-3 rounded-lg border border-stone-200 bg-white px-3 py-2.5 font-mono text-[12px]">
           <span className="text-emerald-600">✓</span>
@@ -180,7 +180,7 @@ export function CodingBoardVisual() {
 export function CodingMemoryVisual() {
   return (
     <VignetteChrome label="AGENTS.md">
-      <div className="border-b border-stone-100 bg-[#FAF9F6] px-3.5 py-2.5">
+      <div className="border-b border-stone-100 bg-canvas-warm px-3.5 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-stone-400">
             Org context for every CLI
@@ -208,7 +208,7 @@ export function CodingMemoryVisual() {
         </AppDocPanel>
       </div>
 
-      <div className="flex items-center justify-between border-t border-stone-100 bg-[#FAF9F6] px-3.5 py-2.5 text-[12px]">
+      <div className="flex items-center justify-between border-t border-stone-100 bg-canvas-warm px-3.5 py-2.5 text-[12px]">
         <span className="text-stone-500">Loaded for Claude · Codex · OpenCode</span>
         <span className="font-medium text-trooper-700">Always on</span>
       </div>
@@ -250,7 +250,7 @@ export function CodingCanvasVisual() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-stone-100 bg-[#FAF9F6] px-3.5 py-2.5 text-[12px]">
+      <div className="flex items-center justify-between border-t border-stone-100 bg-canvas-warm px-3.5 py-2.5 text-[12px]">
         <span className="text-stone-500">UnifiedDiff · Terminal</span>
         <span className="font-medium text-amber-700">Approve to merge</span>
       </div>

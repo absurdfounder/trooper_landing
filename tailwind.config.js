@@ -1,65 +1,32 @@
-/** Trooper brand green #3f6b00 and derived shades */
-const brandGreen = {
-  DEFAULT: '#3f6b00',
-  50: '#f0f5e6',
-  100: '#ddebc8',
-  200: '#c4d9a0',
-  300: '#9db866',
-  400: '#7aa824',
-  500: '#3f6b00',
-  600: '#385f00',
-  700: '#2fb479',
-  800: '#284800',
-  900: '#1f3800',
-  // 950 exists because the aliases below stand in for stock Tailwind ramps,
-  // and `lime-950` is in use (TopBar). Without it the class silently vanishes.
-  950: '#152600',
-};
-
 /*
- * One accent green.
+ * Colours live in lib/themeTokens.js, as one light and one dark value each.
  *
- * `fern` used to be a second, lighter sage (#6BA82E) running alongside
- * `trooper` (#3f6b00). Between them — plus the `emerald`/`teal` aliases below
- * and a few raw hex literals — ~17 distinct greens rendered on the home page
- * under four naming systems, and the eye had nowhere to land.
- *
- * `fern` is now an alias of the brand ramp. The key names are preserved so the
- * ~60 existing `fern-*` call sites keep compiling; only the hue changes.
+ * The site runs on few families on purpose. `slate`, `stone`, `neutral` and `gray`
+ * are one warm grey ramp, and `fern`, `emerald`, `lime` and `teal` are aliases of
+ * the brand green, so older call sites cannot bring back a second grey or green.
  */
-const fernAccent = {
-  ...brandGreen,
-  light: brandGreen[400],
-  bright: brandGreen[400],
-  check: brandGreen.DEFAULT,
-  dark: brandGreen[700],
-  muted: brandGreen[300],
-};
+const plugin = require('tailwindcss/plugin');
+const { lightVars, darkVars, cssVar, literal, fillWhite, softBlack, text, fill } = require('./lib/themeTokens');
 
-/*
- * Warm neutral ramp.
- *
- * Tailwind's stock `slate` is blue-tinted (#f1f5f9, #64748b …). The page's
- * canvas is warm (#FAFAF8), so every `slate-*` call site — ~100 of them, all
- * semantically correct, meaning "hairline", "muted text", "heading ink" —
- * rendered cool against a warm surface. Two hairline colours were competing
- * head-to-head: 299 `slate-100` borders against 269 `--color-line` borders.
- *
- * Retargeting the ramp fixes the hue at every call site at once and preserves
- * the lightness ladder, so no contrast relationship shifts.
- */
-const warmSlate = {
-  50: '#fafafa', // closer to Gumloop background-2; still soft, less cream cast
-  100: '#ebebeb', // hairline / elevated border
-  200: '#e0e0e0',
-  300: '#cfcfcf',
-  400: '#9a9aa4', // ≈ Gumloop brand-inverse-muted
-  500: '#8e8e98', // ≈ Gumloop brand-neutral-muted (meta)
-  600: '#5f5f68', // ≈ Gumloop brand-body-muted (body copy)
-  700: '#404046',
-  800: '#262626',
-  900: '#171717', // ≈ Gumloop neutral-900 (headings)
+const families = (set) => {
+  const green = set.brand;
+  const fern = { ...green, light: green[400], bright: green[400], check: green.DEFAULT, dark: green[700], muted: green[300] };
+  return {
+    ...set.hues,
+    blue: set.blue,
+    ok: set.ok,
+    slate: set.neutral,
+    stone: set.neutral,
+    neutral: set.neutral,
+    gray: set.neutral,
+    fern,
+    emerald: green,
+    lime: green,
+    teal: green,
+    trooper: { ...green, olive: '#6d9220', 'olive-light': green[100], 'olive-mid': green[200], 'olive-strong': green[300] },
+  };
 };
+const fills = { ...families(fill), white: fillWhite, black: softBlack, ink: { DEFAULT: literal('#191b1d'), muted: cssVar('ink-muted'), faint: cssVar('ink-faint') } };
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -73,84 +40,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        fern: fernAccent,
-        slate: warmSlate,
-        canvas: {
-          DEFAULT: '#fafafa',
-          warm: '#f7f7f7',
-          section: '#fcfcfc',
-        },
-        ink: {
-          DEFAULT: '#191b1d',
-          muted: '#77797e',
-          faint: '#8e8e98',
-        },
-        /*
-         * Status / success green that is NOT the brand fern olive.
-         * Gumloop keeps UI chrome monochrome and uses a crisp green for
-         * "ok / live / done". Brand fern stays on CTAs and marketing accents.
-         */
-        ok: {
-          DEFAULT: '#16a34a',
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#16a34a',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-        },
+        ...families(text),
+        canvas: { DEFAULT: cssVar('canvas'), warm: cssVar('canvas-warm'), section: cssVar('canvas-section') },
+        ink: { DEFAULT: cssVar('ink'), muted: cssVar('ink-muted'), faint: cssVar('ink-faint') },
+        surface: cssVar('surface'),
         split: '#14170f',
-        trooper: {
-          ...brandGreen,
-          olive: '#6d9220',
-          'olive-light': '#ddebc8',
-          'olive-mid': '#c4d9a0',
-          'olive-strong': '#9db866',
-        },
-        /*
-         * `stone` is the same retarget `slate` gets, for the same reason.
-         *
-         * 224 call sites — nearly all of them in components/marketing/visuals
-         * — reached for Tailwind's stock stone ramp, which is warm but not
-         * *this* warm: stone-600 is #57534e and stone-900 #1c1917, against
-         * #525252 and #1a1a1a here. Rendered side by side on one page that is
-         * four neutral families (neutral, slate, stone, gray) reading as four
-         * slightly different greys, which is exactly the kind of drift that
-         * makes a page look assembled rather than designed.
-         *
-         * Aliasing fixes every call site at once and preserves the lightness
-         * ladder, so no contrast relationship moves.
-         */
-        stone: { ...warmSlate, 950: '#0f0f0e' },
-        /*
-         * `neutral` and `gray` were still stock (cool) Tailwind ramps — so
-         * chips, download CTAs, and marketing cards that reached for
-         * `neutral-*` / `gray-*` read cooler than every `slate-*` / `stone-*`
-         * surface we already retargeted. Same warm ladder, one grey family.
-         */
-        neutral: { ...warmSlate, 950: '#0f0f0e' },
-  gray: { ...warmSlate, 50: '#fafafa', 950: '#0f0f0e' },
-        // Frozen aliases. `emerald`, `teal` and `lime` all resolve to the brand
-        // ramp so legacy subpage call sites keep working and cannot reintroduce
-        // a second green. Do not use them in new code — use `trooper`.
-        emerald: { ...brandGreen },
-        lime: { ...brandGreen },
-        blue: {
-          100: '#E6F0FD',
-          200: '#CCE2FC',
-          300: '#99C5FA',
-          400: '#66A9F7',
-          500: '#338CF5',
-          600: '#0070F4',
-          700: '#0064DA',
-          800: '#0059C2',
-          900: '#004391',
-        },
-        teal: { ...brandGreen },
       },
+      backgroundColor: fills,
+      gradientColorStops: fills,
+      borderColor: { black: softBlack },
+      divideColor: { black: softBlack },
+      ringColor: { black: softBlack },
+      textColor: { black: cssVar('ink') },
       boxShadow: {
         // The card elevation. Pairs with `ring-1 ring-black/5` — the ring draws
         // the edge, this lifts it off the page. It used to be
@@ -316,5 +217,21 @@ module.exports = {
   },
   plugins: [
     require('@tailwindcss/forms'),
+    plugin(({ addBase }) => {
+      addBase({
+        ':root': lightVars,
+        "html[data-theme='dark']": darkVars,
+        // Islands: fixed-colour surfaces keep the light values their text was written for.
+        // See lib/themeTokens.js. :where() keeps the rule weaker than any utility class.
+        [`:where(html[data-theme='dark']) :where(
+          .keep-light, .bg-ink, .bg-split,
+          [class^='bg-[#'], [class*=' bg-[#'], [class^='from-[#'], [class*=' from-[#'],
+          .bg-slate-700, .bg-slate-800, .bg-slate-900, .bg-slate-950,
+          .bg-neutral-700, .bg-neutral-800, .bg-neutral-900, .bg-neutral-950,
+          .bg-stone-700, .bg-stone-800, .bg-stone-900, .bg-stone-950,
+          .bg-gray-700, .bg-gray-800, .bg-gray-900, .bg-gray-950
+        )`.replace(/\s+/g, ' ')]: lightVars,
+      });
+    }),
   ],
 };

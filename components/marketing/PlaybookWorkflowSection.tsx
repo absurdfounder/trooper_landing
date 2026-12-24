@@ -96,7 +96,7 @@ function WorkflowCanvas({ workflow }: { workflow: PlaybookWorkflow }) {
         <div
           className="relative min-h-[280px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(105,216,166,.08),transparent_68%)] sm:min-h-[340px] lg:min-h-[380px]"
         style={{
-          backgroundColor: '#fbfcfa',
+          backgroundColor: 'rgb(var(--c-canvas-warm))',
         }}
       >
         {workflow.triggerBadge && (

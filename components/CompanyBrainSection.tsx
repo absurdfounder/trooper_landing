@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { animate, useInView, useReducedMotion } from 'framer-motion';
+import { animate, useInView } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 
 import { TROOPERS } from '@/lib/troopers';
 import TrooperAvatar from '@/components/ui/TrooperAvatar';
@@ -91,12 +92,6 @@ const ACTIVITY = [
 export default function CompanyBrainSection() {
   return (
     <div className="gl-company-brain w-full">
-      <p
-        className="mx-auto mb-16 max-w-[68rem] border-b border-black/20 pb-24 text-center font-display text-[clamp(2.25rem,4vw,3rem)] leading-[1.05] tracking-tight text-ink"
-        style={{ fontWeight: 700, opacity: 0.5 }}
-      >
-        The brain is the product, and it compounds every day your company runs through it.
-      </p>
       <div className="mx-auto flex max-w-2xl flex-col items-start text-left sm:items-center sm:text-center">
         <h2 className="h2-section">One brain, powering everything you own.</h2>
         <p className="lede mt-3 max-w-lg sm:mx-auto">
@@ -109,7 +104,7 @@ export default function CompanyBrainSection() {
       {/* Mobile: shorter knowledge well so the bento doesn’t dominate the scroll. */}
       <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-2 lg:grid-rows-2 lg:min-h-[40rem]">
         <article className="flex min-w-0 flex-col rounded-md border border-[var(--color-line)] bg-white lg:row-span-2 lg:min-h-0">
-          <div className="relative h-[14.5rem] w-full shrink-0 overflow-hidden rounded-t-[inherit] bg-[#f3f3f6] sm:h-[18rem] lg:h-auto lg:min-h-0 lg:flex-1">
+          <div className="relative h-[14.5rem] w-full shrink-0 overflow-hidden rounded-t-[inherit] bg-canvas-warm sm:h-[18rem] lg:h-auto lg:min-h-0 lg:flex-1">
             <div className="absolute inset-0 flex items-center justify-center">
               <KnowledgeOrb />
             </div>
@@ -135,7 +130,7 @@ export default function CompanyBrainSection() {
               complete tasks the exact way your team needs.
             </p>
           </div>
-          <div className="relative min-h-[13rem] min-w-0 flex-1 overflow-hidden rounded-t-[inherit] bg-[#f3f3f6] sm:min-h-[16rem] sm:rounded-t-none sm:rounded-r-[inherit]">
+          <div className="relative min-h-[13rem] min-w-0 flex-1 overflow-hidden rounded-t-[inherit] bg-canvas-warm sm:min-h-[16rem] sm:rounded-t-none sm:rounded-r-[inherit]">
             <SkillsVisual />
           </div>
         </article>
@@ -150,7 +145,7 @@ export default function CompanyBrainSection() {
               when.
             </p>
           </div>
-          <div className="relative flex min-h-[13rem] min-w-0 flex-1 items-stretch overflow-hidden rounded-t-[inherit] bg-[#f3f3f6] p-3 sm:min-h-[16rem] sm:rounded-t-none sm:rounded-r-[inherit]">
+          <div className="relative flex min-h-[13rem] min-w-0 flex-1 items-stretch overflow-hidden rounded-t-[inherit] bg-canvas-warm p-3 sm:min-h-[16rem] sm:rounded-t-none sm:rounded-r-[inherit]">
             <div className="relative min-h-0 w-full overflow-hidden rounded-md bg-white ring-1 ring-black/[0.04]">
               <LiveActivityFeed />
             </div>
@@ -248,7 +243,7 @@ function SkillsVisual() {
               }`}
             >
               {/* Doc chrome — reads as a file, not a pill */}
-              <div className="flex items-center gap-1 border-b border-black/[0.05] bg-[#fafafa] px-2 py-1">
+              <div className="flex items-center gap-1 border-b border-black/[0.05] bg-canvas-warm px-2 py-1">
                 <span
                   className="size-1.5 shrink-0 rounded-[1px]"
                   style={{ backgroundColor: doc.color }}

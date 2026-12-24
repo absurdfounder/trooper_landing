@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { ArrowRight, Cloud, Globe2, Laptop, Monitor, Server } from 'lucide-react';
 import Link from 'next/link';
 
 import EmbeddedDesktopHeroScene from '@/components/desktop-hero/EmbeddedDesktopHeroScene';
-import OpenBotBeam from '@/components/desktop-hero/OpenBotBeam';
 import PixelButton from '@/components/ui/PixelButton';
 import { WORK_SURFACES, type WorkSurface } from '@/lib/whereTheyWork';
 import { DevicesScene } from './where-they-work/WorkSurfaceScenes';
@@ -134,21 +134,19 @@ export default function ComputerUseSection() {
   };
 
   return (
-    <section ref={sectionRef} id="computer-use" className="relative isolate overflow-hidden border-y border-white/[0.08] bg-[#0b0e0c] py-14 text-white sm:py-20 lg:py-24" aria-labelledby="computer-use-title">
-      <OpenBotBeam surfaceSelector="#computer-use" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_7%,rgba(83,190,151,.10),transparent_43%),radial-gradient(ellipse_at_4%_82%,rgba(50,154,185,.07),transparent_38%),linear-gradient(180deg,rgba(255,255,255,.012),transparent_35%,rgba(255,255,255,.018))]" />
+    <section ref={sectionRef} id="computer-use" className="relative isolate overflow-hidden bg-canvas-section py-14 sm:py-20 lg:py-24" aria-labelledby="computer-use-title">
       <div className="rail relative z-10">
         <header className="mx-auto max-w-3xl text-center">
-          <p className="kicker !text-[#67d4ab]">Computer use</p>
-          <h2 id="computer-use-title" className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.8rem)] font-medium leading-[1.04] tracking-[-0.05em] text-white text-balance">
+          <p className="kicker">Computer use</p>
+          <h2 id="computer-use-title" className="mt-3 h2-section mx-auto">
             As many desktops as your computers can hold.
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
             Start on this Mac, add computers you own, or bring in a cloud machine. Troopers use the right desktop, then return the work to the same shared task and team workspace.
           </p>
         </header>
 
-        <div className="mx-auto mt-9 max-w-[1440px] overflow-hidden rounded-[24px] border border-white/[0.10] bg-[#121614]/90 p-2 shadow-[0_34px_100px_-54px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.035)] backdrop-blur-xl sm:mt-12 sm:rounded-[30px] sm:p-3">
+        <div className="mx-auto mt-9 max-w-[1440px] overflow-hidden rounded-2xl border border-black/[0.08] bg-white p-2 sm:mt-12 sm:rounded-3xl sm:p-3">
           <div className="grid grid-cols-3 gap-1 px-1 py-1 sm:gap-2 sm:px-3 sm:py-2" role="tablist" aria-label="Computer-use surfaces">
             {WORK_SURFACES.map((surface, index) => {
               const Icon = SURFACE_ICONS[surface.id];
@@ -163,21 +161,21 @@ export default function ComputerUseSection() {
                   aria-selected={selected}
                   aria-controls="computer-use-panel"
                   onClick={() => selectSurface(index)}
-                  className={`group relative inline-flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl px-1.5 pb-2 pt-1.5 text-[10px] font-medium transition-colors sm:min-h-[58px] sm:flex-row sm:gap-2 sm:px-5 sm:pb-2.5 sm:pt-2 sm:text-sm ${selected ? 'text-white' : 'text-white/48 hover:text-white/80'}`}
+                  className={`group relative inline-flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl px-1.5 pb-2 pt-1.5 text-[10px] font-medium transition-colors sm:min-h-[58px] sm:flex-row sm:gap-2 sm:px-5 sm:pb-2.5 sm:pt-2 sm:text-sm ${selected ? 'text-ink' : 'text-ink-faint hover:text-ink'}`}
                 >
                   <span className="inline-flex min-w-0 items-center justify-center gap-1.5 sm:gap-2">
-                    <Icon className={`size-4 shrink-0 ${selected ? 'text-[#7be0bd]' : ''}`} strokeWidth={1.8} aria-hidden="true" />
+                    <Icon className={`size-4 shrink-0 ${selected ? 'text-ok-600' : ''}`} strokeWidth={1.8} aria-hidden="true" />
                     <span className="truncate">{SURFACE_LABELS[surface.id]}</span>
                   </span>
-                  <span className="absolute inset-x-2 bottom-1 h-[2px] overflow-hidden rounded-full bg-white/[0.09] sm:inset-x-4 sm:bottom-1.5" role="progressbar" aria-label={`${SURFACE_LABELS[surface.id]} animation progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(tabProgress)}>
-                    <span className="block h-full rounded-full bg-gradient-to-r from-[#55d2a4] to-[#67c9df] shadow-[0_0_10px_rgba(91,210,174,.38)]" style={{ width: `${tabProgress}%`, transition: reduceMotion ? 'none' : 'width 80ms linear' }} />
+                  <span className="absolute inset-x-2 bottom-1 h-[2px] overflow-hidden rounded-full bg-black/[0.08] sm:inset-x-4 sm:bottom-1.5" role="progressbar" aria-label={`${SURFACE_LABELS[surface.id]} animation progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(tabProgress)}>
+                    <span className="block h-full rounded-full bg-ok-500" style={{ width: `${tabProgress}%`, transition: reduceMotion ? 'none' : 'width 80ms linear' }} />
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <div id="computer-use-panel" role="tabpanel" aria-labelledby={`computer-use-tab-${activeId}`} className="mt-2 overflow-hidden rounded-[18px] border border-white/[0.09] bg-[#090b0a] shadow-[0_22px_64px_rgba(0,0,0,.28)] sm:rounded-[22px]">
+          <div id="computer-use-panel" role="tabpanel" aria-labelledby={`computer-use-tab-${activeId}`} className="mt-2 overflow-hidden rounded-xl bg-canvas-warm sm:rounded-2xl">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeSurface.id}
@@ -202,8 +200,8 @@ export default function ComputerUseSection() {
 
               {activeSurface.id === 'devices' ? (
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#101311] px-4 py-3 sm:px-6 sm:py-4">
-                    <p className="max-w-xl text-[13px] leading-relaxed text-white/60 sm:text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] px-4 py-3 sm:px-6 sm:py-4">
+                    <p className="max-w-xl text-[13px] leading-relaxed text-ink-muted sm:text-sm">
                       Keep your Mac, other computers, and cloud machines in one list. Every desktop stays connected to the same task.
                     </p>
                     <div className="flex shrink-0 items-center gap-4">
@@ -232,12 +230,12 @@ export default function ComputerUseSection() {
 
           <div className="grid gap-3 px-1 pb-1 pt-5 sm:grid-cols-3 sm:gap-4 sm:px-2 sm:pt-6">
             {MACHINE_OPTIONS.map(({ icon: Icon, title, body }) => (
-              <article key={title} className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.025)] sm:p-5">
+              <article key={title} className="p-3 sm:p-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-300/10 text-[#7be0bd] ring-1 ring-emerald-200/15"><Icon className="size-4" strokeWidth={1.8} /></span>
-                  <h3 className="text-sm font-semibold text-white/90">{title}</h3>
+                  <span className="flex size-5 items-center justify-center text-ink-muted"><Icon className="size-4" strokeWidth={1.8} /></span>
+                  <h3 className="text-sm font-semibold text-ink">{title}</h3>
                 </div>
-                <p className="mt-2.5 text-[13px] leading-relaxed text-white/55">{body}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">{body}</p>
               </article>
             ))}
           </div>

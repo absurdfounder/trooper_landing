@@ -1,8 +1,8 @@
 .well {
   overflow: hidden;
-  border: 1px solid var(--color-line, rgba(0, 0, 0, 0.08));
+  border: 1px solid var(--color-line, rgb(var(--c-shade) / 0.08));
   border-radius: 12px;
-  background: #f3f3f6;
+  background: rgb(var(--c-canvas-warm));
 }
 
 .bar {
@@ -24,7 +24,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #a3a3a8;
+  color: rgb(var(--c-neutral-400));
   font-size: 13px;
   font-weight: 500;
   line-height: 1;
@@ -32,15 +32,15 @@
 }
 
 .tabs button:hover {
-  color: #5f5f68;
+  color: rgb(var(--c-neutral-600));
 }
 
 .tabs button[aria-pressed='true'] {
-  background: #fff;
-  color: #191b1d;
+  background: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 0 0 1px rgba(0, 0, 0, 0.08);
+    0 1px 2px rgb(var(--c-shade) / 0.05),
+    0 0 0 1px rgb(var(--c-shade) / 0.08);
 }
 
 .scroll {
@@ -64,7 +64,7 @@
 
 .live {
   fill: none;
-  stroke: #1c1917;
+  stroke: rgb(var(--c-ink));
   stroke-width: 1.5;
   stroke-opacity: 0.28;
   transition: stroke-opacity 0.3s;
@@ -73,7 +73,7 @@
 
 .quiet {
   fill: none;
-  stroke: #1c1917;
+  stroke: rgb(var(--c-ink));
   stroke-width: 1.5;
   stroke-opacity: 0.1;
   transition: stroke-opacity 0.3s;
@@ -82,7 +82,7 @@
 
 .pulse path {
   fill: none;
-  stroke: #1c1917;
+  stroke: rgb(var(--c-ink));
   stroke-width: 9px;
   stroke-opacity: 0.08;
   stroke-linecap: round;
@@ -92,7 +92,7 @@
 }
 
 .pulse path + path {
-  stroke: #1c1917;
+  stroke: rgb(var(--c-ink));
   stroke-width: 2px;
   stroke-opacity: 0.55;
 }
@@ -148,7 +148,7 @@
   margin: 0;
   padding-bottom: 14px;
   transform: translateY(-100%);
-  color: #8a8a8a;
+  color: rgb(var(--c-neutral-400));
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -159,10 +159,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgb(var(--c-shade) / 0.08);
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  background: rgb(var(--c-surface));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   transition:
     opacity 0.3s,
     border-color 0.3s,
@@ -179,14 +179,14 @@
   height: 42px;
   gap: 12px;
   padding: 0 14px;
-  color: #191b1d;
+  color: rgb(var(--c-ink));
   font-size: 15px;
   font-weight: 600;
 }
 
 .plans b {
   display: block;
-  color: #191b1d;
+  color: rgb(var(--c-ink));
   font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
@@ -194,14 +194,14 @@
 
 .plans small {
   display: block;
-  color: #8a8a8a;
+  color: rgb(var(--c-neutral-400));
   font-size: 12px;
   line-height: 1.3;
 }
 
 .agents em {
   margin-left: auto;
-  color: #8a8a8a;
+  color: rgb(var(--c-neutral-400));
   font-size: 11px;
   font-style: normal;
   font-weight: 500;
@@ -213,8 +213,8 @@
 }
 
 .fed {
-  border-color: rgba(0, 0, 0, 0.08);
-  background: #fff;
+  border-color: rgb(var(--c-shade) / 0.08);
+  background: rgb(var(--c-surface));
 }
 
 .agents > div.fed {
@@ -244,8 +244,8 @@
   flex-shrink: 0;
   place-items: center;
   border-radius: 6px;
-  background: #f3f3f6;
-  color: #404046;
+  background: rgb(var(--c-canvas-warm));
+  color: rgb(var(--c-neutral-700));
   font-size: 11px;
   font-weight: 650;
 }
@@ -257,7 +257,7 @@
   flex-shrink: 0;
   place-items: center;
   border-radius: 8px;
-  background: #f3f3f6;
+  background: rgb(var(--c-canvas-warm));
 }
 
 .hub {
@@ -270,11 +270,11 @@
   place-items: center;
   align-content: center;
   gap: 8px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgb(var(--c-shade) / 0.08);
   border-radius: 16px;
-  background: #fff;
+  background: rgb(var(--c-surface));
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
     0 18px 40px -24px rgba(26, 26, 26, 0.28);
   text-align: center;
 }
@@ -286,12 +286,12 @@
 }
 
 .hub b {
-  color: #191b1d;
+  color: rgb(var(--c-ink));
   font-size: 16px;
   font-weight: 650;
 }
 
 .hub span {
-  color: #8a8a8a;
+  color: rgb(var(--c-neutral-400));
   font-size: 12px;
 }

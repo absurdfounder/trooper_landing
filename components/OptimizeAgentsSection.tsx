@@ -8,8 +8,8 @@ import {
   useInView,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
 } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { Bell, ChevronsRight, Flag, Lightbulb, Loader } from 'lucide-react';
 
 import { getTrooper } from '@/lib/troopers';
@@ -181,7 +181,7 @@ function OptimizeCard({
         Full-bleed well (Gumloop). On mobile use a shorter aspect so stacked cards
         don’t dominate the viewport; square from md up.
       */}
-      <div className="relative aspect-[5/4] w-full min-w-0 overflow-hidden rounded-xl border border-[var(--color-line)] bg-[#f3f3f6] sm:aspect-[4/3] md:aspect-square">
+      <div className="relative aspect-[5/4] w-full min-w-0 overflow-hidden rounded-xl border border-[var(--color-line)] bg-canvas-warm sm:aspect-[4/3] md:aspect-square">
         <div className="absolute inset-0">{visual}</div>
       </div>
       <p className="text-[14px] leading-[1.55] text-ink-muted sm:text-[15px]">

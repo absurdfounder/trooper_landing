@@ -43,7 +43,7 @@ function Tile({ tile, cloned }: { tile: IntegrationTile; cloned?: boolean }) {
           height={18}
           loading="lazy"
           decoding="async"
-          className="size-[18px] shrink-0 rounded-[3px] object-contain"
+          className="logo-tile size-[18px] shrink-0 rounded-[3px] object-contain"
           onError={() => setBroken(true)}
         />
       )}

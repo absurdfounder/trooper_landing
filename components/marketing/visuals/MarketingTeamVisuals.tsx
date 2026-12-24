@@ -144,7 +144,7 @@ export function MarketingHarnessVisual() {
               Ready
             </span>
           </div>
-          <div className="min-h-[100px] flex-1 space-y-2 border-b border-stone-100 bg-[#FAF9F6] px-3 py-2.5 text-[12px]">
+          <div className="min-h-[100px] flex-1 space-y-2 border-b border-stone-100 bg-canvas-warm px-3 py-2.5 text-[12px]">
             <div className="rounded-lg bg-white px-2.5 py-2 ring-1 ring-stone-200/70">
               <div className="font-medium text-stone-900">Keyword map</div>
               <div className="mt-0.5 text-stone-500">42 terms · gap brief drafting</div>
@@ -162,7 +162,7 @@ export function MarketingHarnessVisual() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-stone-100 bg-[#FAF9F6] px-3.5 py-2.5 text-[12px]">
+      <div className="flex items-center justify-between border-t border-stone-100 bg-canvas-warm px-3.5 py-2.5 text-[12px]">
         <span className="text-stone-500">One mission · three workstreams</span>
         <span className="inline-flex items-center gap-1.5 font-medium text-trooper-700">
           <span className="relative flex h-1.5 w-1.5">
@@ -179,7 +179,7 @@ export function MarketingHarnessVisual() {
 export function MarketingLaunchVisual() {
   return (
     <VignetteChrome label="approve">
-      <div className="border-b border-stone-100 bg-[#FAF9F6] px-3.5 py-2.5">
+      <div className="border-b border-stone-100 bg-canvas-warm px-3.5 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-stone-400">
             Publish gate
@@ -203,7 +203,7 @@ export function MarketingLaunchVisual() {
             compact
           />
         </div>
-        <div className="flex flex-col gap-2 bg-[#FAF9F6] p-3">
+        <div className="flex flex-col gap-2 bg-canvas-warm p-3">
           <div className="flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 ring-1 ring-neutral-200/70">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={DEMO_MEDIA.linkedinCarousel} alt="" className="h-12 w-12 rounded object-cover" />
@@ -240,7 +240,7 @@ export function MarketingLaunchVisual() {
 export function MarketingMemoryVisual() {
   return (
     <VignetteChrome label="brand">
-      <div className="border-b border-stone-100 bg-[#FAF9F6] px-3.5 py-2.5">
+      <div className="border-b border-stone-100 bg-canvas-warm px-3.5 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-stone-400">
             Brand memory
@@ -266,7 +266,7 @@ export function MarketingMemoryVisual() {
           <p>- Color: Trooper green · Social: 1080×1080 carousel</p>
         </AppDocPanel>
       </div>
-      <div className="flex items-center justify-between border-t border-stone-100 bg-[#FAF9F6] px-3.5 py-2.5 text-[12px]">
+      <div className="flex items-center justify-between border-t border-stone-100 bg-canvas-warm px-3.5 py-2.5 text-[12px]">
         <span className="text-stone-500">Shared across the marketing team</span>
         <span className="font-medium text-trooper-700">Persisted</span>
       </div>
@@ -316,7 +316,7 @@ export function MarketingCanvasVisual() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={DEMO_MEDIA.linkedinCarousel} alt="" className="h-[80px] w-full object-cover" />
           </div>
-          <div className="bg-[#FAF9F6] p-3 text-[12px] leading-snug">
+          <div className="bg-canvas-warm p-3 text-[12px] leading-snug">
             <div className="mb-1 font-semibold text-stone-900">Schedule</div>
             <p className="text-stone-600">Blog · ready</p>
             <p className="text-stone-600">Email · held</p>

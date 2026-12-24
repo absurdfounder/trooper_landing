@@ -7,6 +7,7 @@
 @import 'additional-styles/toggle-switch.css';
 @import 'additional-styles/theme.css';
 @import 'gumloop-lab.css';
+@import 'sky.css';
 
 @import 'tailwindcss/utilities';
 
@@ -158,19 +159,19 @@
  * Ink: #191b1d / muted #77797e / faint #8e8e98 on white.
  */
 :root {
-  --color-canvas: #ffffff;
-  --color-ink: #191b1d;
-  --color-ink-muted: #77797e;
-  --color-ink-faint: #8e8e98;
-  --color-fern: #3f6b00;
-  --color-fern-bright: #7aa824;
-  --color-fern-check: #3f6b00;
+  --color-canvas: rgb(var(--c-canvas));
+  --color-ink: rgb(var(--c-ink));
+  --color-ink-muted: rgb(var(--c-ink-muted));
+  --color-ink-faint: rgb(var(--c-ink-faint));
+  --color-fern: rgb(var(--c-brand-500));
+  --color-fern-bright: rgb(var(--c-brand-400));
+  --color-fern-check: rgb(var(--c-brand-500));
   --color-split: #191b1d;
   --color-quote-gold: #c4a882;
-  --color-line: #e9e9eb;
-  --color-ok: #16a34a;
-  --color-ok-tint: #f0fdf4;
-  --color-ok-ring: #bbf7d0;
+  --color-line: rgb(var(--c-neutral-100));
+  --color-ok: rgb(var(--c-ok-500));
+  --color-ok-tint: rgb(var(--c-ok-50));
+  --color-ok-ring: rgb(var(--c-ok-200));
   /* Agent rainbow — saturated solids for identity marks only (not UI chrome). */
   --color-agent-green: #11ac4b;
   --color-agent-blue: #03a2fe;
@@ -672,8 +673,8 @@ body > iframe.goog-te-menu-frame {
    * surface rather than pasted onto flat white.
    */
   .dot-grid {
-    background-color: #fafaf9;
-    background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.055) 1px, transparent 0);
+    background-color: rgb(var(--c-canvas-warm));
+    background-image: radial-gradient(circle at 1px 1px, rgb(var(--c-shade) / 0.055) 1px, transparent 0);
     background-size: 16px 16px;
   }
 
@@ -713,6 +714,9 @@ body > iframe.goog-te-menu-frame {
 
   .hero-surface {
     background: linear-gradient(180deg, #f8faf7 0%, #eef2e6 100%);
+  }
+  html[data-theme='dark'] .hero-surface {
+    background: linear-gradient(180deg, #14171b 0%, #101410 100%);
   }
 
   /* Grayscale desktop photo, tinted with #f3f3f6. Filter stays on ::before so children keep their color. */
@@ -965,7 +969,7 @@ body > iframe.goog-te-menu-frame {
   animation: shimmer 1.5s ease-in-out infinite;
 }
 
-/* Horizontal card rails (LoopRail) — scroll without a visible scrollbar */
+/* Horizontal card rails — scroll without a visible scrollbar */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -1013,6 +1017,12 @@ body > iframe.goog-te-menu-frame {
     linear-gradient(165deg, #f7f8fa 0%, #e4e7ec 46%, #f3f4f6 100%);
   background-size: 16px 16px, auto;
 }
+html[data-theme='dark'] .pricing-hero .rail {
+  background-color: rgb(var(--c-canvas));
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.15px),
+    linear-gradient(165deg, #12151b 0%, #0d0f14 46%, #11141a 100%);
+}
 
 .pricing-ask h1,
 .pricing-ask h2 {
@@ -1039,6 +1049,14 @@ body > iframe.goog-te-menu-frame {
   color: var(--color-ink);
   white-space: nowrap;
 }
+@media (max-width: 480px) {
+  .pricing-ask-price {
+    flex-wrap: wrap;
+  }
+  .pricing-ask-trial {
+    margin-left: 0;
+  }
+}
 
 .pricing-ask-amount {
   font-size: 64px;
@@ -1057,7 +1075,7 @@ body > iframe.goog-te-menu-frame {
   margin-left: 4px;
   border-radius: 999px;
   background: var(--color-ink);
-  color: #fff;
+  color: rgb(var(--c-surface));
   padding: 5px 10px;
   font-size: 13px;
   font-weight: 600;
@@ -1716,635 +1734,6 @@ body > iframe.goog-te-menu-frame {
   }
 
   .dh-preview {
-    transition: none !important;
-  }
-}
-
-/* Cinematic, product-led home hero. */
-.trooper-home-shell {
-  background: #0e110b;
-  color: #fff;
-}
-
-.trooper-hero {
-  min-height: 1000px;
-  isolation: isolate;
-  overflow: hidden;
-  background: #11140e;
-  color: #fff;
-}
-
-/* Inner marketing pages share the cinematic landing frame without the long
-   homepage hero height or the old dotted card behind their product demo. */
-.marketing-subpage-hero.trooper-hero {
-  position: relative;
-  min-height: 0;
-  overflow: visible;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse 72rem 35rem at 88% 2%, rgba(53, 205, 169, 0.16), transparent 70%),
-    linear-gradient(180deg, #11140e 0%, #0e110b 100%);
-  color: #fff;
-}
-
-.marketing-subpage-hero > section {
-  position: relative;
-  z-index: 10;
-}
-
-.marketing-subpage-hero .page-hero-padding {
-  max-width: 58rem;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.marketing-subpage-hero h1 {
-  max-width: none;
-  margin-inline: auto;
-  color: #fff;
-  font-size: clamp(2.5rem, 4vw, 4.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.065em;
-}
-
-.marketing-subpage-hero h1 .text-slate-500,
-.marketing-subpage-hero h1 .text-fern {
-  color: #69e9c8;
-}
-
-.marketing-subpage-hero h1 .text-slate-900,
-.marketing-subpage-hero h1 .text-slate-950 {
-  color: #fff;
-}
-
-.marketing-subpage-hero .page-hero-padding p {
-  margin-inline: auto;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.marketing-subpage-hero .page-hero-padding > div:last-child {
-  justify-content: center;
-}
-
-.subpage-mission-label {
-  display: inline-flex;
-  align-items: center;
-  margin: 0 auto 1rem !important;
-  padding: 0.375rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.055);
-  color: rgba(255, 255, 255, 0.7) !important;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.trooper-hero .rail {
-  border-color: transparent;
-}
-
-.trooper-home-shell .site-header .rail {
-  max-width: 1400px;
-}
-
-/* Keep the landing navigation in one OpenBot-style row while its palette
-   follows the dark hero and light sections below it. */
-.site-header.site-header-landing {
-  top: 0.625rem;
-  --landing-header-gutter: clamp(0.5rem, 2.2vw, 2rem);
-  padding-inline: var(--landing-header-gutter);
-}
-
-.site-header-landing .landing-header-frame {
-  position: relative;
-  isolation: isolate;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.site-header-landing .landing-header-frame[data-landing-theme='light']::before {
-  position: absolute;
-  z-index: -1;
-  top: -0.625rem;
-  right: calc(0px - var(--landing-header-gutter));
-  bottom: 0;
-  left: calc(0px - var(--landing-header-gutter));
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
-  -webkit-backdrop-filter: blur(20px) saturate(1.12);
-  backdrop-filter: blur(20px) saturate(1.12);
-  content: '';
-  pointer-events: none;
-  transition: background-color 180ms ease, box-shadow 180ms ease;
-}
-
-.site-header-landing .landing-header-row {
-  width: min(100%, 1400px);
-  max-width: none;
-  height: 4rem;
-  padding-inline: 0;
-}
-
-.landing-nav-links {
-  max-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
-  -webkit-backdrop-filter: blur(18px) saturate(1.12);
-  backdrop-filter: blur(18px) saturate(1.12);
-}
-
-.site-header-landing [data-landing-theme='light'] .landing-nav-links {
-  border-color: rgba(15, 23, 42, 0.12);
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.site-header-landing [data-landing-theme='light'] [data-nav-dropdown-toggle]:hover,
-.site-header-landing [data-landing-theme='light'] [data-nav-dropdown-toggle][aria-expanded='true'] {
-  background: rgba(15, 23, 42, 0.07);
-}
-
-.site-header-landing [data-landing-theme='light'] .landing-nav-links a:hover {
-  background: rgba(15, 23, 42, 0.06);
-}
-
-.site-header-landing [data-hero-beam-source] {
-  position: relative;
-  isolation: isolate;
-  transition: box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
-}
-
-.site-header-landing [data-hero-beam-source][data-beam-source] {
-  box-shadow: 0 0 0 1px rgba(var(--landing-beam-rim), 0.13), 0 0 24px rgba(var(--landing-beam-rim), 0.16), 0 5px 20px rgba(0, 0, 0, 0.16);
-}
-
-.openbot-hero-beam {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  pointer-events: none;
-  transform: translateX(-50%);
-  /* Let the column glow read behind the header's download control at the top
-     of the canvas instead of fading out before it reaches the button. */
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-.openbot-hero-beam-canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.trooper-hero-content {
-  padding: clamp(10.5rem, 20.8vh, 12.25rem) 1rem 0;
-  text-align: center;
-}
-
-.trooper-hero-title {
-  display: block;
-  width: 100%;
-  max-width: min(100%, 1280px);
-  margin-inline: auto;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  color: #fff;
-  font-size: clamp(2.65rem, 4.35vw, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.075em;
-  text-wrap: balance;
-}
-
-.trooper-hero-title > span {
-  display: block;
-}
-
-.trooper-hero-title > span:nth-child(2) {
-  color: var(--landing-beam-accent, #69d8a6);
-}
-
-.trooper-hero-characters {
-  display: inline-flex;
-  width: 0.83em;
-  height: 0.78em;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-  vertical-align: -0.02em;
-}
-
-.trooper-hero .lede {
-  color: rgba(255, 255, 255, 0.76);
-}
-
-.hero-copy {
-  position: relative;
-  isolation: isolate;
-}
-
-.hero-platforms {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 40px rgba(0, 0, 0, 0.18);
-}
-
-.hero-platform-item {
-  transition: background-color 180ms ease;
-}
-
-.hero-platform-item:hover {
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.hero-product-preview {
-  width: min(1184px, calc(100% - 3rem));
-  margin-top: clamp(4.5rem, 6.8vw, 7.25rem);
-  perspective: 1200px;
-}
-
-.hero-product-frame {
-  position: relative;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
-}
-
-.hero-product-frame::before {
-  position: absolute;
-  z-index: 2;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-  content: '';
-  pointer-events: none;
-}
-
-.hero-product-frame [data-hero-demo-band] {
-  display: block;
-  border: 0;
-}
-
-/* Reserve the exact dashboard ratio before its deferred iframe mounts, so its
-   first render doesn't change the page height while the visitor is scrolling. */
-.hero-product-demo-reservation {
-  width: 100%;
-  aspect-ratio: 1320 / 744;
-}
-
-[data-nav-dropdown-panel] {
-  animation: trooperNavMenuIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform-origin: top center;
-}
-
-[data-nav-dropdown-panel][data-nav-align='left'] {
-  animation-name: trooperNavMenuInLeft;
-  transform-origin: top left;
-}
-
-.trooper-nav-panel[data-nav-theme='dark'] {
-  background: linear-gradient(145deg, rgba(20, 20, 22, 0.985), rgba(22, 21, 24, 0.98) 62%, rgba(38, 31, 41, 0.98));
-  -webkit-backdrop-filter: blur(32px) saturate(1.25);
-  backdrop-filter: blur(32px) saturate(1.25);
-}
-
-.nav-feature-card {
-  isolation: isolate;
-  background: #38242f;
-}
-
-.nav-feature-card::before,
-.nav-feature-card::after {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  border-radius: inherit;
-  content: '';
-  pointer-events: none;
-}
-
-.nav-feature-card::before {
-  opacity: 0.95;
-  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.nav-feature-card::after {
-  background: linear-gradient(180deg, rgba(7, 7, 10, 0.02) 20%, rgba(7, 7, 10, 0.12) 46%, rgba(7, 7, 10, 0.72) 100%);
-}
-
-.nav-feature-card:hover::before {
-  transform: scale(1.07);
-}
-
-.nav-feature-card[data-nav-feature='news']::before {
-  background: radial-gradient(ellipse at 75% 18%, rgba(255, 166, 74, 0.95), transparent 44%), radial-gradient(ellipse at 14% 88%, rgba(189, 45, 95, 0.92), transparent 55%), linear-gradient(135deg, #9f505b, #562b46 68%, #18161b);
-}
-
-.nav-feature-card[data-nav-feature='guides']::before {
-  background: radial-gradient(ellipse at 82% 18%, rgba(255, 142, 60, 0.98), transparent 45%), radial-gradient(ellipse at 22% 82%, rgba(218, 55, 120, 0.95), transparent 53%), linear-gradient(135deg, #dc8174, #9c365f 68%, #272030);
-}
-
-.nav-feature-card[data-nav-feature='compare']::before {
-  background: radial-gradient(ellipse at 78% 20%, rgba(42, 148, 255, 0.98), transparent 45%), radial-gradient(ellipse at 18% 75%, rgba(151, 92, 230, 0.9), transparent 54%), linear-gradient(135deg, #7779df, #4c326c 65%, #171521);
-}
-
-.nav-feature-card[data-nav-feature='resources']::before {
-  background: radial-gradient(ellipse at 75% 18%, rgba(237, 95, 193, 0.95), transparent 46%), radial-gradient(ellipse at 16% 82%, rgba(105, 108, 242, 0.9), transparent 54%), linear-gradient(135deg, #824a92, #4d315e 68%, #17151d);
-}
-
-.nav-story-icon[data-nav-story-icon='0'] {
-  background: linear-gradient(145deg, #ff9e54, #dc365f 55%, #6544a7);
-}
-
-.nav-story-icon[data-nav-story-icon='1'] {
-  background: linear-gradient(145deg, #20b979, #237fc0 56%, #182c55);
-}
-
-.nav-story-icon[data-nav-story-icon='2'] {
-  background: linear-gradient(145deg, #fe4d77, #7857de 62%, #d6a2ea);
-}
-
-.trooper-nav-footer {
-  background: rgba(255, 255, 255, 0.035);
-}
-
-@keyframes trooperNavMenuIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -6px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-  }
-}
-
-@keyframes trooperNavMenuInLeft {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes trooperPlatformMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-5px) scale(0.985);
-    transform-origin: top left;
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transform-origin: top left;
-  }
-}
-
-@media (max-width: 639px) {
-  .trooper-hero {
-    min-height: auto;
-    padding-bottom: 5.5rem;
-  }
-
-  .openbot-hero-beam {
-    opacity: 0.78;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0,
-      #000 8rem,
-      rgba(0, 0, 0, 0.7) 10rem,
-      rgba(0, 0, 0, 0.16) 15rem,
-      rgba(0, 0, 0, 0.12) 25rem,
-      rgba(0, 0, 0, 0.55) 29rem,
-      #000 32rem,
-      #000 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0,
-      #000 8rem,
-      rgba(0, 0, 0, 0.7) 10rem,
-      rgba(0, 0, 0, 0.16) 15rem,
-      rgba(0, 0, 0, 0.12) 25rem,
-      rgba(0, 0, 0, 0.55) 29rem,
-      #000 32rem,
-      #000 100%
-    );
-  }
-
-  .hero-copy {
-    padding: 0.25rem 0.25rem 0.5rem;
-  }
-
-  .hero-copy::before {
-    position: absolute;
-    z-index: -1;
-    inset: -0.75rem -1rem;
-    border-radius: 2.5rem;
-    background: radial-gradient(ellipse at center, rgba(13, 16, 12, 0.88) 0%, rgba(13, 16, 12, 0.78) 48%, rgba(13, 16, 12, 0.38) 72%, transparent 100%);
-    content: '';
-    filter: blur(10px);
-    pointer-events: none;
-  }
-
-  .trooper-hero-title,
-  .trooper-hero .lede {
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
-  }
-
-  .trooper-hero-content {
-    padding-top: 8rem;
-  }
-
-  .trooper-hero-title {
-    width: 100%;
-    font-size: clamp(1.5rem, 6.7vw, 1.8rem);
-    line-height: 1.02;
-    letter-spacing: -0.05em;
-  }
-
-  .hero-platforms {
-    flex-wrap: nowrap;
-    gap: 0.3rem;
-    padding-inline: 0.45rem;
-  }
-
-  .hero-platform-availability {
-    display: none;
-  }
-
-  .hero-platform-new {
-    font-size: 9px;
-    padding: 0.2rem 0.55rem;
-  }
-
-  .hero-platform-divider {
-    display: inline-flex;
-    width: auto;
-    height: auto;
-    margin-left: 0.125rem;
-    background: transparent;
-  }
-
-  .hero-platform-divider::after {
-    color: rgba(255, 255, 255, 0.36);
-    content: '·';
-    font-size: 11px;
-    line-height: 1;
-  }
-
-  .hero-platform-list {
-    width: auto;
-    flex-wrap: nowrap;
-    gap: 0;
-  }
-
-  .hero-platform-item {
-    gap: 0.2rem;
-    padding-inline: 0.1rem;
-  }
-
-  .hero-platform-item img,
-  .hero-platform-item svg {
-    width: 0.65rem;
-    height: 0.65rem;
-  }
-
-  .hero-platform-item > span {
-    font-size: 10px;
-  }
-
-  .hero-download-control > [data-hero-beam-source] {
-    width: 100%;
-  }
-
-  .hero-download-control > [data-hero-beam-source] > a {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding-inline: 0.875rem;
-  }
-
-  .hero-product-preview {
-    display: block;
-    width: calc(100% - 2rem);
-    margin-top: 3.5rem;
-  }
-
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .trooper-hero {
-    min-height: 900px;
-  }
-
-  .trooper-hero-content {
-    padding-top: 10rem;
-  }
-
-  .trooper-hero-title {
-    font-size: clamp(3.1rem, 6vw, 4.25rem);
-  }
-
-  .hero-product-preview {
-    display: block;
-    width: calc(100% - 3rem);
-    margin-top: 4.5rem;
-  }
-}
-
-@media (max-width: 1279px) {
-  .site-header-landing .landing-header-row {
-    height: 3.5rem;
-  }
-}
-
-@media (max-width: 639px) {
-  .site-header.site-header-landing {
-    top: 0.5rem;
-    --landing-header-gutter: 1rem;
-    padding-inline: var(--landing-header-gutter);
-  }
-
-  .site-header-landing .landing-header-row {
-    height: 3rem;
-    padding-inline: 0;
-  }
-
-  .site-header-landing .landing-header-row > a {
-    margin-left: 0;
-  }
-}
-
-/* At the narrowest phone width, use OpenBot's two-row header: brand first,
-   then language, download, and menu controls on the line below. */
-@media (max-width: 359px) {
-  .hero-platforms {
-    width: calc(100% + 2rem);
-    max-width: none;
-    margin-inline: -1rem;
-  }
-
-  .site-header-landing .landing-header-row {
-    height: 5.25rem;
-    align-content: flex-start;
-    flex-wrap: wrap;
-    padding-top: 0.4375rem;
-    row-gap: 0.75rem;
-  }
-
-  .site-header-landing .landing-header-row > .ml-auto {
-    width: 100%;
-    margin-left: 0;
-    justify-content: flex-start;
-  }
-
-  .site-header-landing [data-landing-language-trigger] {
-    width: 2.375rem;
-    height: 2.375rem;
-    justify-content: center;
-    padding: 0;
-  }
-
-  .site-header-landing [data-landing-language-trigger] > span,
-  .site-header-landing [data-landing-language-trigger] > svg:last-child {
-    display: none;
-  }
-
-  .site-header-landing [data-landing-header-download] {
-    min-width: 7.375rem;
-    min-height: 2.375rem;
-    justify-content: center;
-    font-size: 0.8125rem;
-  }
-
-  .site-header-landing [data-landing-menu-trigger] {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .trooper-hero-content {
-    padding-top: 10.2rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-platform-item,
-  [data-nav-dropdown-panel] {
-    animation: none !important;
     transition: none !important;
   }
 }

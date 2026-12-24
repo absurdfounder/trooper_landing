@@ -11,9 +11,9 @@ import { getCharacterPreset } from '@/lib/avatars/characterCatalog'
  * Soft blob silhouettes as letter-O replacements.
  * Colors match `text-neutral-200` so faces read as type, not stickers.
  */
-const LETTER_INK = '#e5e5e5' // tailwind neutral-200
-const LETTER_INK_DIM = '#d4d4d8' // slight second-O variation, still letter-family
-const EYE_INK = '#a1a1aa' // neutral-400 — visible on light fills
+const LETTER_INK = '#c9cdd4' // reads on both the light and the dark footer
+const LETTER_INK_DIM = '#b9bec7' // slight second-O variation, still letter-family
+const EYE_INK = '#7d828c'
 
 const GLYPHS = [
   { presetId: 'strobi', body: LETTER_INK },
@@ -255,7 +255,7 @@ export default function FooterWordmark({ variant = 'watermark' }: { variant?: 'w
       aria-hidden={nav ? undefined : true}
       className={
         nav
-          ? `flex select-none items-center whitespace-nowrap font-display font-medium lowercase leading-none tracking-[-0.045em] ${darkNav ? 'text-[1.65rem] text-white sm:text-[1.85rem]' : 'text-[1.8rem] text-[#090909] sm:text-[2rem]'}`
+          ? `flex select-none items-center whitespace-nowrap font-display font-medium lowercase leading-none tracking-[-0.045em] ${darkNav ? 'text-[1.65rem] text-white sm:text-[1.85rem]' : 'text-[1.8rem] text-ink sm:text-[2rem]'}`
           : 'pointer-events-none flex select-none items-center justify-center gap-[0.02em] overflow-x-hidden whitespace-nowrap font-display text-[clamp(2.75rem,16vw,11rem)] font-medium lowercase leading-none tracking-[-0.045em] text-neutral-200'
       }
     >

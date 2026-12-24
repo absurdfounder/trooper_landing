@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Header from '@/components/ui/header';
 import SectionShell from '@/components/ui/SectionShell';
 import MarketingHeroDemo from '@/components/marketing/MarketingHeroDemo';
@@ -8,19 +9,19 @@ import type { FeaturePageContent } from '@/lib/featureContent';
 import { getCapabilitiesEyebrowNumber, getSubpageSectionOffset } from '@/lib/subpageSections';
 import { ArrowRight } from 'lucide-react';
 import MarketingSubpageTail from '@/components/marketing/MarketingSubpageTail';
-import MarketingSubpageBeam from '@/components/marketing/MarketingSubpageBeam';
+import HeroSky from '@/components/ui/HeroSky';
 import OverviewBenefits from '@/components/marketing/OverviewBenefits';
 
-export default function FeatureSubpageLayout({ content }: { content: FeaturePageContent }) {
+export default function FeatureSubpageLayout({ content, children }: { content: FeaturePageContent; children?: ReactNode }) {
   const sectionOffset = getSubpageSectionOffset(content);
   const capabilitiesNumber = getCapabilitiesEyebrowNumber(sectionOffset);
   return (
     <>
+      <Header overHero />
       <div className="marketing-subpage-hero trooper-hero">
-        <Header dark darkOnLoad />
-        <MarketingSubpageBeam />
+        <HeroSky />
         <section className="max-w-7xl mx-auto">
-          <div className="page-hero-padding px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-8">
             <p className="subpage-mission-label">{content.missionLabel}</p>
             <h1 className="font-funneldisplay text-3xl sm:text-4xl md:text-[2.5rem] max-w-3xl leading-tight tracking-tight text-slate-900">
               {content.title}
@@ -92,6 +93,8 @@ export default function FeatureSubpageLayout({ content }: { content: FeaturePage
           eyebrowNumber={capabilitiesNumber}
         />
       )}
+
+      {children}
 
       <MarketingSubpageTail />
     </>

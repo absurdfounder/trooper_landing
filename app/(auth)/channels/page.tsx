@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Header from '@/components/ui/header';
+import HeroSky from '@/components/ui/HeroSky';
 import SectionShell from '@/components/ui/SectionShell';
 import PixelButton from '@/components/ui/PixelButton';
 import ChannelIcon from '@/components/marketing/ChannelIcon';
@@ -19,10 +20,12 @@ export const metadata = buildPageMetadata({
 
 export default function ChannelsHubPage() {
   return (
-    <div className="marketing-subpage-hero trooper-hero">
-      <Header dark darkOnLoad />
+    <>
+      <Header overHero />
+      <div className="marketing-subpage-hero trooper-hero">
+      <HeroSky />
       <section className="max-w-7xl mx-auto">
-        <div className="page-hero-padding px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-10">
           <h1 className="font-funneldisplay text-3xl sm:text-4xl md:text-[2.5rem] tracking-tight text-slate-900 max-w-3xl">
             Messaging Channels
           </h1>
@@ -52,6 +55,7 @@ export default function ChannelsHubPage() {
           </div>
         </div>
       </section>
+      </div>
 
       <SectionShell eyebrow="Channels" eyebrowNumber="02" bgClass="bg-slate-50" noBorderBottom={false}>
         <div className="px-4 sm:px-6 lg:px-8 pt-2 pb-16 md:pb-24">
@@ -88,6 +92,6 @@ export default function ChannelsHubPage() {
       </SectionShell>
 
       <MarketingSubpageTail />
-    </div>
+    </>
   );
 }

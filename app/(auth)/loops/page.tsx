@@ -6,6 +6,7 @@ import PixelButton from '@/components/ui/PixelButton';
 import { ArrowRight } from 'lucide-react';
 import { getAllLoops } from '@/lib/loopCatalog';
 import { buildPageMetadata } from '@/lib/og/buildMetadata';
+import LoopApiSection from '@/components/LoopApiSection';
 import LoopsClient from './LoopsClient';
 
 export const metadata = buildPageMetadata({
@@ -43,6 +44,8 @@ const LoopsPage = async ({
           <LoopsClient loops={loops} initialCategory={initialCategory} />
         </div>
       </SectionShell>
+
+      <LoopApiSection />
     </div>
   );
 };

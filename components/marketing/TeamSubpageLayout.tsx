@@ -11,7 +11,7 @@ import type { TeamPageContent } from '@/lib/teamContent';
 import { getTeamOldStack } from '@/lib/oldStackContent';
 import { getCapabilitiesEyebrowNumber, getSubpageSectionOffset } from '@/lib/subpageSections';
 import { ArrowRight } from 'lucide-react';
-import MarketingSubpageBeam from '@/components/marketing/MarketingSubpageBeam';
+import HeroSky from '@/components/ui/HeroSky';
 import OverviewBenefits from '@/components/marketing/OverviewBenefits';
 
 export default function TeamSubpageLayout({ content }: { content: TeamPageContent }) {
@@ -20,11 +20,11 @@ export default function TeamSubpageLayout({ content }: { content: TeamPageConten
   const oldStack = getTeamOldStack(content.slug);
   return (
     <>
+      <Header overHero />
       <div className="marketing-subpage-hero trooper-hero">
-        <Header dark darkOnLoad />
-        <MarketingSubpageBeam />
+        <HeroSky />
         <section className="max-w-7xl mx-auto">
-          <div className="page-hero-padding px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-8">
             <p className="subpage-mission-label">{content.missionLabel}</p>
             {content.heroHeadline ? (
               <MarketingHeadline as="h1" size="hero" lines={content.heroHeadline} />

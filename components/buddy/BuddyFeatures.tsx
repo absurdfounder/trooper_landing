@@ -100,7 +100,7 @@ export default function BuddyFeatures() {
         </p>
       </div>
 
-      <div className="dot-grid mt-10 rounded-2xl border border-black/5 bg-white/50 p-4 backdrop-blur-sm sm:mt-12 sm:p-5 md:p-6">
+      <div className="dot-grid mt-10 rounded-2xl border border-black/5 p-4 sm:mt-12 sm:p-5 md:p-6">
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => {
             const Icon = f.icon

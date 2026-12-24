@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Header from '@/components/ui/header';
+import HeroSky from '@/components/ui/HeroSky';
 import SectionShell from '@/components/ui/SectionShell';
 import PixelButton from '@/components/ui/PixelButton';
 import { useCaseHubMeta, allUseCaseSlugs, getUseCasePage } from '@/lib/useCaseContent';
@@ -19,10 +20,12 @@ export default function UseCasesHubPage() {
   const slugs = allUseCaseSlugs();
 
   return (
-    <div className="marketing-subpage-hero trooper-hero">
-      <Header dark darkOnLoad />
+    <>
+      <Header overHero />
+      <div className="marketing-subpage-hero trooper-hero">
+      <HeroSky />
       <section className="max-w-7xl mx-auto">
-        <div className="page-hero-padding px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-10">
           <h1 className="font-funneldisplay text-3xl sm:text-4xl md:text-[2.5rem] tracking-tight text-slate-900 max-w-3xl">
             AI Agent Use Cases
           </h1>
@@ -43,6 +46,7 @@ export default function UseCasesHubPage() {
           </div>
         </div>
       </section>
+      </div>
 
       <SectionShell eyebrow="Use cases" eyebrowNumber="02" bgClass="bg-slate-50">
         <div className="px-4 sm:px-6 lg:px-8 pt-2 pb-16 md:pb-24">
@@ -72,6 +76,6 @@ export default function UseCasesHubPage() {
       </SectionShell>
 
       <MarketingSubpageTail />
-    </div>
+    </>
   );
 }

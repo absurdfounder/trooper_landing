@@ -6,6 +6,7 @@ import PlausibleProvider from 'next-plausible'
 
 import GoogleTranslateRuntime from '@/components/GoogleTranslateRuntime'
 import SchemaMarkup from '@/components/SchemaMarkup'
+import { THEME_SCRIPT } from '@/lib/themeScript'
 import { ogImageMeta } from '@/lib/og/url'
 
 const homeOg = ogImageMeta('home', 'Trooper: AI teammates that ship real work')
@@ -16,6 +17,10 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0c10' },
+  ],
 }
 
 export const metadata = {
@@ -53,7 +58,6 @@ export const metadata = {
     shortcut: '/favicon.png',
   },
   manifest: '/manifest.json',
-  themeColor: '#ffffff',
   keywords: [
     'trooper',
     'ai teammates',
@@ -76,8 +80,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Light or dark before the first paint: a saved choice, else the system setting. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
         <link rel="shortcut icon" href="/favicon.png" type="image/png" />
         {/* Canonical comes from metadata.alternates on each page. A hardcoded
@@ -91,7 +97,6 @@ export default function RootLayout({
           taggedEvents
           scriptProps={{ src: "https://plausible-d1.vaibhavkalra1212.workers.dev/js/script.outbound-links.js" }}
         />
-        <link rel="preload" as="image" href="/images/trooper-wordmark.svg?v=9" type="image/svg+xml" />
       </head>
       <body
         className={`${inter.variable} bg-canvas font-sans antialiased text-ink`}

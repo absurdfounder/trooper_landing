@@ -89,7 +89,7 @@ function rightPath(y: number) {
 function KeyGlyph() {
   return (
     <span className={styles.key} aria-hidden>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#191b1d" strokeWidth="1.8">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <circle cx="8" cy="15" r="4" />
         <path d="M11 12l8-8M16 7l3 3M14 9l2 2" />
       </svg>
@@ -166,7 +166,7 @@ export default function PlansFlowSection() {
                     <KeyGlyph />
                   ) : (
                     <img
-                      className={styles.logo}
+                      className={`${styles.logo} logo-tile`}
                       alt=""
                       src={'icon' in plan ? plan.icon : ''}
                       width={30}

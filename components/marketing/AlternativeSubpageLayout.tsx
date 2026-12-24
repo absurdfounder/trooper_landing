@@ -5,17 +5,17 @@ import PixelButton from '@/components/ui/PixelButton';
 import type { AlternativePageContent } from '@/lib/alternativeContent';
 import { ArrowRight, Check } from 'lucide-react';
 import MarketingSubpageTail from '@/components/marketing/MarketingSubpageTail';
-import MarketingSubpageBeam from '@/components/marketing/MarketingSubpageBeam';
+import HeroSky from '@/components/ui/HeroSky';
 import OverviewBenefits from '@/components/marketing/OverviewBenefits';
 
 export default function AlternativeSubpageLayout({ content }: { content: AlternativePageContent }) {
   return (
     <>
+      <Header overHero />
       <div className="marketing-subpage-hero trooper-hero">
-        <Header dark darkOnLoad />
-        <MarketingSubpageBeam />
+        <HeroSky />
         <section className="max-w-7xl mx-auto">
-          <div className="page-hero-padding px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-8">
             <p className="subpage-mission-label">{content.missionLabel}</p>
             <h1 className="font-funneldisplay text-3xl sm:text-4xl md:text-[2.5rem] max-w-3xl leading-tight tracking-tight text-slate-900">
               {content.title}

@@ -36,7 +36,7 @@ function Attribution({
       <div className="flex items-center gap-3 sm:gap-3.5">
         {voice.avatar ? (
           <div
-            className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full border sm:h-12 sm:w-12 ${light ? 'border-black/10 bg-[#f3f3f6]' : 'border-white/10 bg-white/5'}`}
+            className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full border sm:h-12 sm:w-12 ${light ? 'border-black/10 bg-canvas-warm' : 'border-white/10 bg-white/5'}`}
           >
             <Image
               src={voice.avatar}
@@ -48,7 +48,7 @@ function Attribution({
           </div>
         ) : (
           <div
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-sm font-semibold sm:h-12 sm:w-12 ${light ? 'border-black/10 bg-[#f3f3f6] text-ink-muted' : 'border-white/10 bg-white/5 text-white/70'}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-sm font-semibold sm:h-12 sm:w-12 ${light ? 'border-black/10 bg-canvas-warm text-ink-muted' : 'border-white/10 bg-white/5 text-white/70'}`}
           >
             {voice.author.charAt(0)}
           </div>

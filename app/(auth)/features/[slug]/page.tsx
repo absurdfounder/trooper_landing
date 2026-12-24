@@ -1,5 +1,9 @@
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import OldWays from '@/components/OldWays';
+import ConnectSection from '@/components/moat/ConnectSection';
+import SectionShell from '@/components/ui/SectionShell';
 import SubpageLayout from '@/components/marketing/SubpageLayout';
 import FeatureSubpageLayout from '@/components/marketing/FeatureSubpageLayout';
 import { ogImageMeta } from '@/lib/og/url';
@@ -11,6 +15,16 @@ import {
   getFeaturePageContent,
   allRichFeatureSlugs,
 } from '@/lib/featureContent';
+
+/** Longer product sections that belong to one feature. */
+const DEEP_DIVES: Record<string, ReactNode> = {
+  'ai-workforce': (
+    <SectionShell rhythm>
+      <OldWays />
+    </SectionShell>
+  ),
+  'persistent-memory': <ConnectSection />,
+};
 
 type Props = { params: { slug: string } };
 
@@ -83,7 +97,7 @@ export function generateMetadata({ params }: Props): Metadata {
 
 export default function FeaturePage({ params }: Props) {
   const rich = getFeaturePageContent(params.slug);
-  if (rich) return <FeatureSubpageLayout content={rich} />;
+  if (rich) return <FeatureSubpageLayout content={rich}>{DEEP_DIVES[params.slug]}</FeatureSubpageLayout>;
 
   const page = getFeaturePage(params.slug);
   if (!page) notFound();

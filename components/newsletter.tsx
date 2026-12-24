@@ -111,7 +111,7 @@ export default function Newsletter() {
                   style={{ animationDelay: point.delay }}
                 >
                   <span
-                    className="absolute inset-[-28%] -z-10 rounded-full blur-xl"
+                    className="theme-glow absolute inset-[-28%] -z-10 rounded-full blur-xl"
                     style={{ background: `radial-gradient(circle, ${trooper.tint} 0%, transparent 72%)` }}
                   />
                   <TrooperMark

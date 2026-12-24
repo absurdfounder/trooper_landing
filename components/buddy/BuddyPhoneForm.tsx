@@ -114,7 +114,7 @@ export default function BuddyPhoneForm() {
         className="mt-3 w-full plausible-event-name=CTA+Click plausible-event-location=Buddy"
       >
         Get Buddy
-        <span className="ml-2.5 font-medium tabular-nums text-white/55">$20/mo</span>
+        <span className="ml-2.5 font-medium tabular-nums opacity-60">$20/mo</span>
       </PixelButton>
     </form>
   )
