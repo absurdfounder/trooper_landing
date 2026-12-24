@@ -46,7 +46,7 @@ type BuildArgs = {
 function build(args: BuildArgs): UseCasePageContent {
   return {
     ...args,
-    missionLabel: 'Use case brief',
+    missionLabel: 'Use case',
     demoId: args.demoId ?? 'launch',
     meta: {
       title: `${args.title} | Trooper`,

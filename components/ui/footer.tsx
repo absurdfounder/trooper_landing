@@ -197,8 +197,7 @@ export default function Footer() {
           <div className="flex flex-col items-start gap-5 sm:col-span-2 lg:col-span-1">
             <FooterWordmark variant="nav" />
             <p className="text-sm leading-relaxed text-ink-muted">
-              AI employees you can give real work to: coding, support, sales, ops. They run loops
-              you approved across your tools.
+              An AI team for your whole company: coding, support, sales and operations.
             </p>
             <p className="text-sm text-ink-muted">
               Built by{' '}

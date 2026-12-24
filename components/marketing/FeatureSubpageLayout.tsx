@@ -22,7 +22,6 @@ export default function FeatureSubpageLayout({ content, children }: { content: F
         <HeroSky />
         <section className="max-w-7xl mx-auto">
           <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-8">
-            <p className="subpage-mission-label">{content.missionLabel}</p>
             <h1 className="font-funneldisplay text-3xl sm:text-4xl md:text-[2.5rem] max-w-3xl leading-tight tracking-tight text-slate-900">
               {content.title}
               {content.titleAccent && (
@@ -45,7 +44,7 @@ export default function FeatureSubpageLayout({ content, children }: { content: F
                 tone="brand"
                 icon={<ArrowRight className="h-4 w-4" />}
               >
-                Get Started
+                Try it free
               </PixelButton>
               <PixelButton
                 href="https://cal.com/set-meeting/trooper"
@@ -55,7 +54,7 @@ export default function FeatureSubpageLayout({ content, children }: { content: F
                 tone="dark"
                 icon={<ArrowRight className="h-4 w-4" />}
               >
-                Talk to founder
+                Talk to the founder
               </PixelButton>
             </div>
           </div>
@@ -64,7 +63,7 @@ export default function FeatureSubpageLayout({ content, children }: { content: F
         </section>
       </div>
 
-      <SectionShell eyebrow="Overview" eyebrowNumber="02" bgClass="bg-white" variant="marketing">
+      <SectionShell bgClass="bg-white" variant="marketing">
         <section>
           <div className="marketing-section-content">
             <div className="max-w-3xl">
@@ -84,7 +83,10 @@ export default function FeatureSubpageLayout({ content, children }: { content: F
       </SectionShell>
 
       {content.playbookWorkflow && (
-        <PlaybookWorkflowSection content={content.playbookWorkflow} eyebrowNumber="03" />
+        <PlaybookWorkflowSection
+          content={{ playbooks: content.playbookWorkflow.playbooks, subheading: 'Three examples. Pick one to see where it starts and where it waits for you.' }}
+          eyebrowNumber="03"
+        />
       )}
 
       {content.featureSections.length > 0 && (

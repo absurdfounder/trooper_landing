@@ -1,17 +1,17 @@
 import { ogImageMeta } from '@/lib/og/url';
 
-const homeOg = ogImageMeta('home', 'Trooper: AI teammates that ship real work');
-const homeDescription = 'Run Codex, Claude, Gemini, Grok, and your own models in one workspace. Agents use tools, hand off tasks, and work with your team. Switch providers and keep your chats and memory.';
+const homeOg = ogImageMeta('home', 'Trooper: an AI team for your whole company');
+const homeDescription = 'Agents that fix bugs, answer customers and chase leads. They share one board and one memory, and run on the Claude or ChatGPT plan you already have. Free for 7 days.';
 
 export const metadata = {
   metadataBase: new URL('https://trooper.so'),
-  title: 'Trooper: AI teammates that ship real work',
+  title: 'Trooper: an AI team for your whole company',
   description: homeDescription,
   alternates: {
     canonical: 'https://trooper.so',
   },
   openGraph: {
-    title: 'Trooper: AI teammates that ship real work',
+    title: 'Trooper: an AI team for your whole company',
     description: homeDescription,
     url: 'https://trooper.so',
     siteName: 'Trooper',
@@ -21,7 +21,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: 'Trooper: AI teammates that ship real work',
+    title: 'Trooper: an AI team for your whole company',
     description: homeDescription,
     site: '@trooper_so',
     images: homeOg.twitter!.images,
@@ -100,8 +100,8 @@ export default function Home() {
       </SectionShell>
 
       <SectionShell id="download" rhythm noBorder>
-        <h2 className="h2-section">Get Trooper</h2>
-        <p className="lede">Use the Mac app or your browser. Both open the same workspace.</p>
+        <h2 className="h2-section">Download it, or open it in your browser</h2>
+        <p className="lede">Both open the same workspace, so you can start in one and carry on in the other.</p>
         <div className="mt-10"><PlatformCards /></div>
       </SectionShell>
 

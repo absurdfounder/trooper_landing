@@ -18,12 +18,12 @@ export default function DesktopHero() {
 
       <div className="trooper-hero-content keep-light relative z-10">
         <h1 className="trooper-hero-title">
-          <span>Give the order.</span>
-          <span>Your troopers ship it.</span>
+          <span>An AI team for</span>
+          <span>your whole company.</span>
         </h1>
 
-        <p className="trooper-hero-sub mx-auto mt-5 max-w-[36rem] text-pretty text-base leading-relaxed text-white/95 sm:mt-6 sm:text-lg">
-          AI teammates that use your tools, hand off tasks and work with your team, on any model you like.
+        <p className="trooper-hero-sub mx-auto mt-5 max-w-[40rem] text-pretty text-base leading-relaxed text-white/95 sm:mt-6 sm:text-lg">
+          Give agents real jobs: fix a bug, answer a customer, chase a lead. They share one board and one memory, and run on the Claude or ChatGPT plan you already have.
         </p>
 
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row">
@@ -34,7 +34,7 @@ export default function DesktopHero() {
             rel="noopener noreferrer"
             className="hero-cta-ghost inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
           >
-            Get started <ArrowRight className="h-4 w-4" aria-hidden />
+            Try it free <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
         </div>
 

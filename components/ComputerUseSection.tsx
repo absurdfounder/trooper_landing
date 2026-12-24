@@ -33,17 +33,17 @@ const MACHINE_OPTIONS = [
   {
     icon: Laptop,
     title: 'This Mac',
-    body: 'Start on this Mac and work with the apps and files already here.',
+    body: 'Agents work with the apps and files you already have.',
   },
   {
     icon: Server,
     title: 'Computers you own',
-    body: 'Add another Mac or Linux box, then route work to the machine with the right tools.',
+    body: 'Add a Mac or Linux machine and send it the jobs it’s set up for.',
   },
   {
     icon: Cloud,
     title: 'Your cloud',
-    body: 'Keep an enrolled cloud machine available for work that should keep moving.',
+    body: 'Work carries on after you close your laptop.',
   },
 ];
 
@@ -139,10 +139,10 @@ export default function ComputerUseSection() {
         <header className="mx-auto max-w-3xl text-center">
           <p className="kicker">Computer use</p>
           <h2 id="computer-use-title" className="mt-3 h2-section mx-auto">
-            As many desktops as your computers can hold.
+            Agents that use a computer like you do
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-            Start on this Mac, add computers you own, or bring in a cloud machine. Troopers use the right desktop, then return the work to the same shared task and team workspace.
+            Some apps have no integration. An agent can open them, click through and bring the result back to the task, on your Mac, another computer you own or one in the cloud.
           </p>
         </header>
 
@@ -202,7 +202,7 @@ export default function ComputerUseSection() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] px-4 py-3 sm:px-6 sm:py-4">
                     <p className="max-w-xl text-[13px] leading-relaxed text-ink-muted sm:text-sm">
-                      Keep your Mac, other computers, and cloud machines in one list. Every desktop stays connected to the same task.
+                      See all your computers in one list, and which agent is using each one.
                     </p>
                     <div className="flex shrink-0 items-center gap-4">
                       <PixelButton

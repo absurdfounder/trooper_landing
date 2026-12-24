@@ -94,10 +94,10 @@ export default function IntegrationScroller({ tiles, totalCount }: IntegrationSc
         viewport={{ once: true, margin: '-40px' }}
       >
         <h2 className="h2-section sm:mx-auto">
-          Works with the tools you already have.
+          Connect the tools you already use
         </h2>
         <p className="lede sm:mx-auto">
-          Browse supported integrations and see what Trooper can do with each one.
+          Agents can open a pull request in GitHub, answer an email in Gmail or update a deal in HubSpot, all from the same task.
         </p>
       </motion.div>
 

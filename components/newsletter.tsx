@@ -19,16 +19,16 @@ export default function Newsletter() {
     <section aria-labelledby="team-cta-title" className="py-14 sm:py-18 lg:py-24">
       <div className="flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between md:gap-12 lg:gap-16">
         <div className="max-w-xl md:w-[40%] md:shrink-0 md:py-8">
-          <p className="kicker mb-5">Make room for the team</p>
+          <p className="kicker mb-5">Free for 7 days</p>
           <h2
             id="team-cta-title"
             className="max-w-[12ch] text-[2.65rem] leading-[0.98] tracking-[-0.055em] text-ink sm:text-5xl xl:text-[3.75rem]"
           >
-            Add Troopers to your team.
+            Give your AI team its first job
           </h2>
           <p className="mt-5 max-w-[34rem] text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">
-            Hand Troopers a task from Slack, Linear, or the app. They use your tools and company
-            context, then bring the work back ready for review.
+            Connect the AI plan you already have, then write the task the way you’d tell a colleague.
+            After 7 days it’s $25 a person each month.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <PixelButton
@@ -38,7 +38,7 @@ export default function Newsletter() {
               tone="dark"
               icon={<ArrowRight className="h-4 w-4" strokeWidth={2} />}
             >
-              Get started
+              Try it free
             </PixelButton>
             <PixelButton
               href="mailto:vaibhav@troopermail.com"
@@ -46,7 +46,7 @@ export default function Newsletter() {
               variant="outline"
               tone="light"
             >
-              Talk to founder
+              Talk to the founder
             </PixelButton>
           </div>
         </div>

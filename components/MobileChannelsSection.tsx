@@ -730,16 +730,14 @@ export default function MobileChannelsSection() {
         <div className="grid items-start gap-8 lg:grid-cols-2 lg:items-center lg:gap-10 xl:gap-14">
           <div className="w-full min-w-0 text-left">
             <h2 className="h2-section text-balance">
-              Chat with your{' '}
+              Run it all from{' '}
               <span className="inline sm:whitespace-nowrap">
-                workforce
+                your phone
                 <WorkforceAvatarStack />
-              </span>{' '}
-              on the go.
+              </span>
             </h2>
             <p className="lede">
-              Text your agents from the apps you already use. They reply there, and the work shows
-              up on your board.
+              Text an agent on WhatsApp, Slack or iMessage while you’re out. It replies in the same chat, and the job is on your board when you get back.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -751,7 +749,7 @@ export default function MobileChannelsSection() {
             <p className="mt-6 text-sm text-ink-muted">Trooper apps for iPhone and Android are coming soon.</p>
 
             <Link href="/channels" className="group link-mono mt-5 inline-flex">
-              <span>Browse all channels</span>
+              <span>See all chat apps</span>
               <ArrowRight
                 className="size-3.5 transition-transform group-hover:translate-x-0.5"
                 aria-hidden

@@ -127,22 +127,22 @@ function PrivatePicture() {
 export default function WhatTrooperDoes() {
   return (
     <div>
-      <h2 className="h2-section">What Trooper does</h2>
-      <p className="lede">A team of agents that works like a team. Each one has a job, and you can see all of it.</p>
+      <h2 className="h2-section">Hand off the work, keep the final say</h2>
+      <p className="lede">Every agent has a job, and every job is on the board. Open one to see what’s been done, or step in and change it.</p>
       <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-        <Tile className="md:col-span-2 lg:col-span-4" tint="bg-blue-50" title="Give every job an owner" body="Rex codes, Nova answers customers, Scout runs the ads. When one finishes, the next one picks it up.">
+        <Tile className="md:col-span-2 lg:col-span-4" tint="bg-blue-50" title="Give every job an owner" body="Rex fixes the bug, Wren builds the page, Scout writes the posts. When one finishes, the next one picks it up.">
           <TeamPicture />
         </Tile>
-        <Tile className="lg:col-span-2" tint="bg-amber-50" title="Stay in charge" body="You choose what needs a yes, like refunds, emails and releases.">
+        <Tile className="lg:col-span-2" tint="bg-amber-50" title="Decide what needs your yes" body="Refunds, customer emails, releases. Pick the steps that wait for you.">
           <ApprovalPicture />
         </Tile>
-        <Tile className="lg:col-span-2" tint="bg-purple-50" title="Explain things once" body="Agents share one memory, so nobody asks you the same question twice.">
+        <Tile className="lg:col-span-2" tint="bg-purple-50" title="Explain things once" body="Tell one agent how you handle refunds and the others know it too.">
           <MemoryPicture />
         </Tile>
-        <Tile className="lg:col-span-2" tint="bg-green-50" title="Hand over the routine" body="Set a time and forget it. The work is done when you sit down.">
+        <Tile className="lg:col-span-2" tint="bg-green-50" title="Start the day with it done" body="Set a job to repeat, and your inbox is sorted before you open it.">
           <RoutinePicture />
         </Tile>
-        <Tile className="md:col-span-2 lg:col-span-2" tint="bg-sky-50" title="Keep it private" body="Each workspace has its own server. Or run Trooper on a machine you own.">
+        <Tile className="md:col-span-2 lg:col-span-2" tint="bg-sky-50" title="Choose where it runs" body="On a private server we look after, or on a machine you own.">
           <PrivatePicture />
         </Tile>
       </div>

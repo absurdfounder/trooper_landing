@@ -14,16 +14,16 @@ const HOME_OG: OgHeroContent = {
   kind: 'home',
   eyebrowIndex: '',
   eyebrowLabel: '',
-  headlineLead: 'Give the order.',
-  headlinePrimary: 'Your troopers',
-  headlineAccent: 'ship it.',
-  description: 'Hire a workforce, not a chatbot. They use your tools and come back for your approval.',
+  headlineLead: 'An AI team for',
+  headlinePrimary: 'your whole',
+  headlineAccent: 'company.',
+  description: 'Agents that fix bugs, answer customers and chase leads, on the Claude or ChatGPT plan you already have.',
   showSetup: false,
   singleLineHeadline: true,
   pageUrl: 'https://trooper.so',
 };
 
-function fromTitleParts(title: string, titleAccent?: string, missionLabel = 'Unit brief'): OgHeroContent {
+function fromTitleParts(title: string, titleAccent?: string, missionLabel = 'Team'): OgHeroContent {
   return {
     kind: 'team',
     eyebrowIndex: '01',

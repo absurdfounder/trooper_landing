@@ -10,54 +10,39 @@ interface FAQ {
   answer: string;
 }
 
-/**
- * Eight questions, one list.
- *
- * This was 28 Q&A split across four tabs — ~1,000 words, of which three
- * quarters sat behind a tab interaction almost nobody performs. What survives
- * is the highest-intent set: what it is, how it differs, what it can do, and
- * the four objections people actually raise before signing up (skill level,
- * keys, price, security). Everything else lives on the pages that own it.
- */
+/** The doubts people raise before they sign up, in the order they raise them. */
 const FAQS: FAQ[] = [
   {
-    question: "What is Trooper?",
-    answer:
-      "Trooper is an AI workforce you can give real work to. Deploy teams of AI employees that use your tools, run loops you approved, and come back when they need a sign-off. Built on OpenClaw; bring your own API keys.",
+    question: 'Can I use the Claude or ChatGPT plan I already pay for?',
+    answer: 'Yes. Connect Claude, ChatGPT, Gemini or Cursor and your agents run on that plan. You can also use API keys or buy Trooper credits, and mix them between agents.',
   },
   {
-    question: "How is Trooper different from ChatGPT or Claude?",
-    answer:
-      "ChatGPT and Claude are single-model chat interfaces. Trooper gives you an entire AI workforce: multiple specialized agents that collaborate, share persistent memory, make real GitHub commits, control browsers, send emails, and run 24/7 on their own Always-on Virtual PC. Chat assistants answer. Troopers finish the job, on their own machine or in the cloud, even when you're offline.",
+    question: 'How is this different from chatting with ChatGPT or Claude?',
+    answer: 'A chat waits for you to ask the next question. In Trooper you hand over a job. Several agents can work on it, pass it between them and keep going while you do something else. You follow it all on one board.',
   },
   {
-    question: "What can the AI agents actually do?",
-    answer:
-      "Agents can write and commit code to GitHub, create and review pull requests, browse any website, fill forms, extract data, send and read emails, run shell commands, query databases, process files, manage projects, write documentation, and coordinate with other agents on complex multi-step workflows.",
+    question: 'What can I hand over on day one?',
+    answer: 'Start with something small that you do every week: sorting the inbox, drafting support replies, updating the CRM or fixing a small bug. Agents can work in GitHub, Gmail, Slack and over 1,000 other apps, or use a browser when an app has no integration.',
   },
   {
-    question: "Do I need technical knowledge to use Trooper?",
-    answer:
-      "No. You assign tasks in plain language via chat. Trooper handles the execution: writing code, running commands, browsing the web, sending emails. Self-host on your machine, or use cloud if you want us to run it.",
+    question: 'Will an agent do something without asking me?',
+    answer: 'You choose which actions wait for a person. Refunds, customer emails and merges are good ones to start with. You can also pause an agent or take over its task at any time.',
   },
   {
-    question: "Do I need my own API keys?",
-    answer:
-      "No. Recharge credits on Trooper, or bring your own Claude, ChatGPT, or OpenRouter key. You can also use an existing Claude or ChatGPT subscription.",
+    question: 'Do I need to know how to code?',
+    answer: 'No. You write the task the way you’d explain it to a colleague. If you do code, you can read every change before it’s merged.',
   },
   {
-    question: "What does a seat cost?",
-    answer: `A seat is ${formatUsd(PRICING_USD.seatMonthly)} per person per month, with a 7-day free trial. Recharge credits on Trooper, or bring your own keys. You can also use an existing Claude or ChatGPT subscription. Self install is ${formatUsd(PRICING_USD.selfInstallLifetime)} once, for life, on a machine you own. Enterprise (SSO, private VPC) is a conversation.`,
+    question: 'What will it cost me?',
+    answer: `${formatUsd(PRICING_USD.seatMonthly)} a person each month, with the first 7 days free. Agents don’t cost extra. The AI model is separate: use a plan you already pay for, your own API keys or Trooper credits. To run Trooper on your own machine instead, pay ${formatUsd(PRICING_USD.selfInstallLifetime)} once.`,
   },
   {
-    question: "Is my data secure?",
-    answer:
-      "Yes. Every organization gets an isolated workspace with encrypted connections. When you bring your own keys, they stay yours. When you recharge credits, Trooper manages the API key. Enterprise customers get additional controls: SSO, private VPC, on-prem deployment, and custom security agreements.",
+    question: 'Where does my data live?',
+    answer: 'On your workspace’s own server if we host it, or on your computer if you install it yourself. The text an agent works on also goes to the AI model you pick.',
   },
   {
-    question: "Can I self-host Trooper?",
-    answer:
-      `Yes. Self install is ${formatUsd(PRICING_USD.selfInstallLifetime)} once, for life, on your laptop or a virtual machine. You bring your own keys. Enterprise adds VPC, SSO, and on-prem.`,
+    question: 'What happens when I close my laptop?',
+    answer: 'If we host your workspace, the agents keep working. If you installed Trooper on your own computer, they stop when it does.',
   },
 ];
 
@@ -110,10 +95,10 @@ const FAQ: React.FC = () => (
   <div>
     <div className="max-w-2xl">
       <h2 className="h2-section">
-        Questions.
+        Before you sign up
       </h2>
       <p className="lede">
-        Missing something? Email{' '}
+        Something else on your mind? Email{' '}
         <a
           href="mailto:vaibhav@troopermail.com"
           className="text-trooper hover:underline"

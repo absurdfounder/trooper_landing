@@ -92,31 +92,31 @@ function buildPage(args: BuildArgs): SubpageContent {
 
 const genericFeatureBenefits = (topic: string): SubpageBenefit[] => [
   {
-    title: 'Autonomous execution',
-    description: `Trooper agents handle ${topic} end-to-end — creating tickets, taking action, and reporting back.`,
+    title: 'Hand it over',
+    description: `Describe the job in plain English and an agent takes care of ${topic}.`,
   },
   {
-    title: 'Traced decisions',
-    description: 'Every step is logged in the ticket thread so you can audit what happened and why.',
+    title: 'See each step',
+    description: 'Open the task to read what the agent did and which files it changed.',
   },
   {
-    title: 'OpenClaw skills',
-    description: 'Connect GitHub, Gmail, browsers, and 3,000+ skills so agents use your real stack.',
+    title: 'Use your own apps',
+    description: 'Connect GitHub, Gmail, Slack and over 1,000 other apps.',
   },
 ];
 
 const genericTeamBenefits = (team: string): SubpageBenefit[] => [
   {
-    title: `Dedicated ${team} agents`,
-    description: `Deploy AI employees scoped to ${team} workflows with the right skills and permissions.`,
+    title: `Agents for ${team}`,
+    description: `Give each one a role, and choose the apps it can use.`,
   },
   {
-    title: '24/7 operations',
-    description: 'Agents keep working across time zones — drafts and follow-ups never stall overnight.',
+    title: 'Work that carries on overnight',
+    description: 'On a hosted workspace, agents keep going after you log off.',
   },
   {
-    title: 'Human command',
-    description: 'You approve sensitive actions. Agents propose, you authorize, the system executes.',
+    title: 'You have the last word',
+    description: 'Choose which actions wait for a person.',
   },
 ];
 
@@ -124,204 +124,217 @@ const featureContent: Record<string, SubpageContent> = {
   'ai-workforce': buildPage({
     slug: 'ai-workforce',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Multiple AI employees',
-    titleAccent: 'working as a team',
-    description:
-      'Build AI workforce teams with Trooper. Deploy multiple AI employees that collaborate, share context, and execute tasks autonomously.',
-    overviewTitle: 'Why AI organizations outperform single agents',
+    missionLabel: 'Feature',
+    title: 'An AI team',
+    titleAccent: 'with a job for everyone',
+    description: 'Set up an agent for coding, one for support and one for growth. They share what they know and pass work to each other.',
+    overviewTitle: 'Give each job to the right agent',
     overviewParagraphs: [
-      'Traditional AI assistants handle one task at a time. Trooper lets you create AI organizations — multiple employees with roles, skills, and system access.',
-      'Each employee can own GitHub, email, browsers, or internal tools while sharing organizational memory and coordinating automatically.',
-      'Engineering gets code review agents, marketing gets content agents, support gets triage agents — all under one command structure.',
+      'One assistant doing everything loses track. In Trooper, each agent has a role, its own instructions and the apps it needs.',
+      'When Rex finishes the fix, Nova can tell the customers who reported it. You see both steps on the board.',
     ],
     benefits: [
-      { title: 'Role-based employees', description: 'Assign DevOps, writer, or support roles with dedicated skills and permissions.' },
-      { title: 'Shared org memory', description: 'Decisions and context flow across the whole unit, not one chat window.' },
-      { title: 'Parallel execution', description: 'Complex work splits across agents and runs simultaneously.' },
+      { title: 'Roles you can name', description: 'Write what each agent is for, and choose which apps it can use.' },
+      { title: 'One shared memory', description: 'Tell one agent how you work and the others can use it.' },
+      { title: 'Work side by side', description: 'The page, the posts and the support replies can all move at once.' },
     ],
   }),
   'github-integration': buildPage({
     slug: 'github-integration',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'GitHub integration',
-    titleAccent: 'that ships real code',
-    description: 'Autonomous commits, pull requests, code reviews, and issue triage powered by OpenClaw agents.',
-    overviewTitle: 'Agents that contribute like developers',
+    missionLabel: 'Feature',
+    title: 'Hand over a bug',
+    titleAccent: 'and get back a pull request',
+    description: 'Agents read your repo, make the change, run the tests and open a pull request for you to review.',
+    overviewTitle: 'You review the code. The agent does the rest.',
     overviewParagraphs: [
-      'Trooper agents make real commits, open PRs, review changes, and triage issues — not just suggest diffs in chat.',
-      'They understand repo context, branch strategy, and your review standards through persistent memory.',
-      'Connect once and agents keep shipping while you stay in command on merges and releases.',
+      'Describe the bug or paste the issue. An agent works on its own branch and explains what it changed.',
+      'It can also review a teammate’s pull request, sort new issues and look into a failed build.',
     ],
-    benefits: genericFeatureBenefits('GitHub workflows'),
+    benefits: [
+      { title: 'Your repo, your rules', description: 'Agents work on branches. You choose who can merge.' },
+      { title: 'Tests before review', description: 'See which tests ran and what they said before you read the code.' },
+      { title: 'Use your coding plan', description: 'Run Claude Code, Codex or Cursor on the plan you already have.' },
+    ],
   }),
   'task-execution': buildPage({
     slug: 'task-execution',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Task execution',
-    titleAccent: 'from start to finish',
-    description: 'AI employees complete multi-step work from ticket to done — not just answers in a chat thread.',
-    overviewTitle: 'Action, not suggestions',
+    missionLabel: 'Feature',
+    title: 'Write the task once',
+    titleAccent: 'and follow it to done',
+    description: 'Tell an agent what you need. It works through the steps and leaves the finished work on your board.',
+    overviewTitle: 'Every job has an owner and a result',
     overviewParagraphs: [
-      'Tasks are ticket-based with threaded conversations, tool traces, and clear ownership.',
-      'Agents checkout work atomically, execute across tools, and mark done when finished.',
-      'You see every instruction, tool call, and decision — nothing happens in the dark.',
+      'A task shows who has it, what’s been done and what’s left. Open it to see each step and file.',
+      'If the agent needs an answer, the task moves to “Needs you” and waits.',
     ],
-    benefits: genericFeatureBenefits('task workflows'),
+    benefits: [
+      { title: 'Plain English in', description: 'Write it the way you’d ask a colleague.' },
+      { title: 'Files stay with the task', description: 'Drafts, links and screenshots are where the work happened.' },
+      { title: 'Step in when you like', description: 'Change the brief halfway, or finish it yourself.' },
+    ],
   }),
   'persistent-memory': buildPage({
     slug: 'persistent-memory',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Persistent memory',
-    titleAccent: 'that never resets',
-    description: 'Agents remember preferences, project context, and past decisions across sessions and reboots.',
-    overviewTitle: 'Memory that compounds',
+    missionLabel: 'Feature',
+    title: 'Explain it once',
+    titleAccent: 'and every agent knows',
+    description: 'Trooper keeps your decisions, preferences and project history, so the next task starts where the last one ended.',
+    overviewTitle: 'Stop repeating yourself',
     overviewParagraphs: [
-      'Explain your conventions once — agents retain coding style, brand voice, and project history permanently.',
-      'Memory flows from company goals down to individual tasks so agents always know the why.',
-      'Sessions persist across weeks-long projects without losing thread.',
+      'Tell an agent that refunds over $100 need a yes. The rest of the team can use that rule too.',
+      'When something changes, tell an agent and the memory is updated.',
     ],
-    benefits: genericFeatureBenefits('long-running context'),
+    benefits: [
+      { title: 'Decisions and reasons', description: 'Agents can look up what you chose last time and why.' },
+      { title: 'One memory for the company', description: 'A new agent can use what the others have learned.' },
+      { title: 'Yours to edit', description: 'Read what’s been saved, correct it or remove it.' },
+    ],
   }),
   'browser-control': buildPage({
     slug: 'browser-control',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Browser control',
-    titleAccent: 'on any site',
-    description: 'Agents navigate the web, fill forms, extract data, and automate browser workflows autonomously.',
-    overviewTitle: 'Real browser automation',
+    missionLabel: 'Feature',
+    title: 'Give an agent a browser',
+    titleAccent: 'for sites with no integration',
+    description: 'Agents open websites, fill in forms and collect information, and you can watch the page as they work.',
+    overviewTitle: 'If you can do it in a browser, try handing it over',
     overviewParagraphs: [
-      'Agents drive real browser sessions — multi-tab, JavaScript-heavy apps, forms, and screenshots.',
-      'Use for research, competitor monitoring, data extraction, and recurring web ops.',
-      'Runs on the always-on virtual PC so jobs continue when you are offline.',
+      'Checking supplier prices, filling in a portal, copying numbers out of an old admin page. An agent can click through it for you.',
+      'You can take control of the page at any point, for example to sign in.',
     ],
-    benefits: genericFeatureBenefits('browser automation'),
+    benefits: [
+      { title: 'Watch it live', description: 'See the page the agent sees, and take over when you want to.' },
+      { title: 'Keep the proof', description: 'Screenshots and sources stay with the task.' },
+      { title: 'Runs in the cloud', description: 'On a hosted workspace, it carries on after you close your laptop.' },
+    ],
   }),
   'system-access': buildPage({
     slug: 'system-access',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Full system access',
-    titleAccent: 'on a private server',
-    description: 'Shell commands, file management, scripts, and runtime control on each agent virtual PC.',
-    overviewTitle: 'Your agents get a workstation',
+    missionLabel: 'Feature',
+    title: 'Give agents a computer',
+    titleAccent: 'with files and a terminal',
+    description: 'Agents can run scripts, edit files and check logs on your workspace’s private server or on a machine you own.',
+    overviewTitle: 'For the jobs that need more than a chat box',
     overviewParagraphs: [
-      'Every org runs on a dedicated OpenClaw runtime with terminal, filesystem, and process access.',
-      'Agents install dependencies, run builds, manage configs, and execute scripts within your policies.',
-      'Self-host or use Trooper Cloud — your data stays isolated per organization.',
+      'An agent can install what it needs, run a build or convert a folder of files.',
+      'Each workspace is separate, and each command is written down in the task.',
     ],
-    benefits: genericFeatureBenefits('system operations'),
+    benefits: [
+      { title: 'A private server', description: 'Your company’s workspace isn’t shared with anyone else’s.' },
+      { title: 'See every command', description: 'Read what ran and what came back.' },
+      { title: 'Or use your own machine', description: 'Install Trooper on a laptop or server you control.' },
+    ],
   }),
   'email-automation': buildPage({
     slug: 'email-automation',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Email & communication',
-    titleAccent: 'across channels',
-    description: 'Gmail, Slack, Discord, and messaging channels wired into your AI workforce.',
-    overviewTitle: 'Agents that communicate',
+    missionLabel: 'Feature',
+    title: 'Answer more email',
+    titleAccent: 'without writing every reply',
+    description: 'Agents read incoming mail, draft the answer and follow up later. You choose what waits for your yes.',
+    overviewTitle: 'Open your inbox to drafts',
     overviewParagraphs: [
-      'Read, categorize, and reply to email with context from memory and active tasks.',
-      'Coordinate in Slack or Discord alongside human teammates.',
-      'Schedule campaigns, follow up on threads, and escalate when approval is required.',
+      'An agent sorts what came in overnight, looks up the customer and writes a reply you can send or change.',
+      'It also works in Slack, Discord and your other chat apps, with the same memory.',
     ],
-    benefits: genericFeatureBenefits('email and messaging'),
+    benefits: [
+      { title: 'Drafts with the facts', description: 'The agent checks earlier messages and open tasks first.' },
+      { title: 'Follow-ups that happen', description: 'Ask for a reminder on Thursday and the draft is there on Thursday.' },
+      { title: 'You press send', description: 'Keep approval on for customers and turn it off for routine mail.' },
+    ],
   }),
   'skills-plugins': buildPage({
     slug: 'skills-plugins',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Skills & plugins',
-    titleAccent: 'without retraining',
-    description: 'Extend agents with 3,000+ OpenClaw skills or build custom integrations for internal tools.',
-    overviewTitle: 'Runtime skill injection',
+    missionLabel: 'Feature',
+    title: 'Connect your apps',
+    titleAccent: 'and let agents use them',
+    description: 'Trooper works with over 1,000 apps, including GitHub, Gmail, HubSpot and Figma, and can learn new skills.',
+    overviewTitle: 'Work happens in the tools you already have',
     overviewParagraphs: [
-      'Skills add capabilities at runtime — GitHub, Notion, AWS, Shopify, databases, and more.',
-      'Browse ClawHub for community skills or author private skills for your stack.',
-      'Agents pick the right skill for each step of a workflow automatically.',
+      'Connect an app once and choose which agents can use it.',
+      'A skill is a set of instructions for a job. Pick one from the community or write your own.',
     ],
-    benefits: genericFeatureBenefits('skill execution'),
+    benefits: [
+      { title: 'Over 1,000 apps', description: 'Find yours in the plugin library.' },
+      { title: '3,000+ community skills', description: 'Made by people who use OpenClaw, the open-source engine under Trooper.' },
+      { title: 'Write your own', description: 'Put your company’s way of doing something into a skill.' },
+    ],
   }),
   'multi-agent-collaboration': buildPage({
     slug: 'multi-agent-collaboration',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Multi-agent teams',
-    titleAccent: 'in parallel',
-    description: 'Specialized agents collaborate on complex projects with shared context and delegation.',
-    overviewTitle: 'Orchestration built in',
+    missionLabel: 'Feature',
+    title: 'Agents that pass work on',
+    titleAccent: 'so you don’t have to',
+    description: 'One agent researches, another builds and a third checks. Each picks up where the last one stopped.',
+    overviewTitle: 'Stop copying between chat windows',
     overviewParagraphs: [
-      'Research, code, review, and docs agents work the same ticket pipeline with clear handoffs.',
-      'Managers delegate subtasks, track progress on the board, and flag blockers to you.',
-      'No manual copy-paste between chat tabs — one org, one memory, one goal tree.',
+      'When one agent finishes, the next gets the files, the notes and the reason for the task.',
+      'You can follow every handoff on the board, or answer when someone is stuck.',
     ],
-    benefits: genericFeatureBenefits('multi-agent coordination'),
+    benefits: [
+      { title: 'Clear handoffs', description: 'See who has the job and who had it before.' },
+      { title: 'Different models together', description: 'Use Claude for one agent and ChatGPT for the next.' },
+      { title: 'A second pair of eyes', description: 'Have one agent check another’s work before it reaches you.' },
+    ],
   }),
   'openclaw-powered': buildPage({
     slug: 'openclaw-powered',
     kind: 'feature',
-    missionLabel: 'Feature brief',
+    missionLabel: 'Feature',
     title: 'OpenClaw for a company',
-    titleAccent: 'on your machine',
-    description: 'Trooper is the company layer on OpenClaw. Same open-source runtime, with roles, a company brain, and a sign-off before work ships. OpenClaw stays free.',
-    overviewTitle: 'Private server per organization',
+    titleAccent: 'with roles, a board and approvals',
+    description: 'OpenClaw is a free, open-source agent. Trooper adds what a team needs to use it together.',
+    overviewTitle: 'When one person’s agent becomes everyone’s',
     overviewParagraphs: [
-      'OpenClaw handles orchestration, memory, skills, and tool execution under the hood.',
-      'Trooper adds org charts, ticketing, governance, and a UI your team actually uses.',
-      'Data stays siloed per company with audit trails on every agent action.',
+      'OpenClaw does the work underneath: memory, skills and tools. Trooper adds agents with roles, a shared board and steps that wait for a yes.',
+      'If you’re on your own and like a terminal, OpenClaw by itself may be all you need.',
     ],
-    benefits: genericFeatureBenefits('OpenClaw operations'),
+    benefits: [
+      { title: 'Built for a team', description: 'People share the same agents, tasks and memory.' },
+      { title: 'Hosted, if you want', description: 'We run the server, or you install it on your own.' },
+      { title: 'Your skills still count', description: 'Trooper uses the same community skills.' },
+    ],
   }),
   'chat-interfaces': buildPage({
     slug: 'chat-interfaces',
     kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Chat anywhere',
-    titleAccent: 'where you already work',
-    description: 'Talk to your workforce on WhatsApp, Telegram, Discord, Slack, Signal, and more. Per-channel setup guides at trooper.so/channels.',
-    overviewTitle: 'Command from any channel',
+    missionLabel: 'Feature',
+    title: 'Message your agents',
+    titleAccent: 'from the apps you’re already in',
+    description: 'Use WhatsApp, Slack, Telegram, Discord, Signal, iMessage or email. The work still lands on your board.',
+    overviewTitle: 'No new app to check',
     overviewParagraphs: [
-      'Assign work from the channel you use daily — agents pick it up in Trooper automatically.',
-      'Threaded tickets keep chat chaos out of your ops record.',
-      'Same agents, same memory, whether you message from mobile or desktop.',
-      'Browse setup guides for Slack, WhatsApp, Telegram, Discord, Signal, iMessage, and Email at /channels.',
-    ],
-    benefits: genericFeatureBenefits('multi-channel command'),
-  }),
-  inbox: buildPage({
-    slug: 'inbox',
-    kind: 'feature',
-    missionLabel: 'Feature brief',
-    title: 'Powerful Inbox',
-    titleAccent: 'every conversation in one place.',
-    description:
-      'One fast, productive inbox that remembers everyone, tags every conversation, and never lets a follow-up slip — LinkedIn, Gmail, WhatsApp, Instagram, X, and business email, with agents that know how to use each.',
-    overviewTitle: 'CRM + email + messaging, run by your agents',
-    overviewParagraphs: [
-      'Stop hopping between LinkedIn DMs, Gmail threads, WhatsApp chats, Instagram, and X. Trooper brings every conversation into one inbox with contact memory and tags.',
-      'Agents read and draft across channels the way you would — then hold sensitive sends for your approval. Same workforce whether the message came from email or WhatsApp.',
-      'Hand off newsletters, changelogs, and marketing schedules to AI. Digests go out on time, welcome series keep running, and follow-ups do not slip into a forgotten tab.',
+      'Send “chase the Harbor invoice” from your phone. An agent replies in the same chat and starts the task.',
+      'Each app has a setup guide on the channels page.',
     ],
     benefits: [
-      {
-        title: 'All channels, one CRM',
-        description:
-          'LinkedIn, Gmail, business email, Instagram, WhatsApp, and X land in a single tagged inbox — with history that sticks to the contact.',
-      },
-      {
-        title: 'Agents that speak each channel',
-        description:
-          'Your workforce knows how to use each surface: draft emails, nudge on WhatsApp, follow up on LinkedIn — with send gates you control.',
-      },
-      {
-        title: 'Schedules without the grind',
-        description:
-          'Weekly digests, product changelogs, and drip campaigns write and queue automatically. You review and approve — they keep the cadence.',
-      },
+      { title: 'Same agents everywhere', description: 'They remember what you said in Slack when you write from WhatsApp.' },
+      { title: 'Voice, text or photo', description: 'Send what’s quickest where the chat app allows it.' },
+      { title: 'A record on the board', description: 'Quick messages still turn into tasks you can follow.' },
+    ],
+  }),
+  'inbox': buildPage({
+    slug: 'inbox',
+    kind: 'feature',
+    missionLabel: 'Feature',
+    title: 'One inbox',
+    titleAccent: 'for every conversation',
+    description: 'See email, LinkedIn, WhatsApp, Instagram and X together, with a draft ready and a note of who you’re talking to.',
+    overviewTitle: 'Stop checking six apps',
+    overviewParagraphs: [
+      'Messages from the same person sit together, whichever app they used.',
+      'Agents draft the replies and remind you who hasn’t heard back.',
+    ],
+    benefits: [
+      { title: 'Remember everyone', description: 'Past messages, notes and tags stay with the contact.' },
+      { title: 'Replies that fit the app', description: 'Short on WhatsApp, longer by email.' },
+      { title: 'Newsletters too', description: 'Agents can draft the weekly email and queue it for you.' },
     ],
   }),
 };
@@ -340,7 +353,7 @@ const legacyFeatureSlugs: Record<string, { title: string; description: string }>
 
 const teamContent: Record<string, SubpageContent> = {
   marketing: buildPage({
-    slug: 'marketing', kind: 'team', missionLabel: 'Unit brief', title: 'AI Marketing Team', titleAccent: 'that never sleeps',
+    slug: 'marketing', kind: 'team', missionLabel: 'Team', title: 'AI Marketing Team', titleAccent: 'that never sleeps',
     description: 'Deploy an AI marketing unit for content, campaigns, SEO, and analytics.',
     overviewTitle: 'Scale marketing without scaling headcount',
     overviewParagraphs: [
@@ -351,7 +364,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('marketing'),
   }),
   sales: buildPage({
-    slug: 'sales', kind: 'team', missionLabel: 'Unit brief', title: 'AI Sales Team', titleAccent: 'that closes loops',
+    slug: 'sales', kind: 'team', missionLabel: 'Team', title: 'AI Sales Team', titleAccent: 'that closes loops',
     description: 'Lead research, outreach, CRM updates, and pipeline hygiene.',
     overviewTitle: 'Pipeline ops on autopilot',
     overviewParagraphs: [
@@ -362,7 +375,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('sales'),
   }),
   engineering: buildPage({
-    slug: 'engineering', kind: 'team', missionLabel: 'Unit brief', title: 'AI Engineering Team', titleAccent: 'that ships',
+    slug: 'engineering', kind: 'team', missionLabel: 'Team', title: 'AI Engineering Team', titleAccent: 'that ships',
     description: 'Code, reviews, issues, and DevOps tasks on your repos.',
     overviewTitle: 'Developers that never context-switch',
     overviewParagraphs: [
@@ -373,7 +386,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('engineering'),
   }),
   design: buildPage({
-    slug: 'design', kind: 'team', missionLabel: 'Unit brief', title: 'AI Design Team', titleAccent: 'on brand',
+    slug: 'design', kind: 'team', missionLabel: 'Team', title: 'AI Design Team', titleAccent: 'on brand',
     description: 'Mockups, assets, brand checks, and creative iteration.',
     overviewTitle: 'Creative ops at scale',
     overviewParagraphs: [
@@ -384,7 +397,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('design'),
   }),
   'customer-support': buildPage({
-    slug: 'customer-support', kind: 'team', missionLabel: 'Unit brief', title: 'AI Support Team', titleAccent: '24/7',
+    slug: 'customer-support', kind: 'team', missionLabel: 'Team', title: 'AI Support Team', titleAccent: '24/7',
     description: 'Ticket triage, replies, and escalation with full tracing.',
     overviewTitle: 'Support without the queue',
     overviewParagraphs: [
@@ -395,7 +408,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('support'),
   }),
   operations: buildPage({
-    slug: 'operations', kind: 'team', missionLabel: 'Unit brief', title: 'AI Operations Team', titleAccent: 'always on',
+    slug: 'operations', kind: 'team', missionLabel: 'Team', title: 'AI Operations Team', titleAccent: 'always on',
     description: 'Process automation, monitoring, and internal tooling.',
     overviewTitle: 'Ops without busywork',
     overviewParagraphs: [
@@ -406,7 +419,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('operations'),
   }),
   finance: buildPage({
-    slug: 'finance', kind: 'team', missionLabel: 'Unit brief', title: 'AI Finance Team', titleAccent: 'with accuracy',
+    slug: 'finance', kind: 'team', missionLabel: 'Team', title: 'AI Finance Team', titleAccent: 'with accuracy',
     description: 'Reporting, reconciliations, and forecast drafts.',
     overviewTitle: 'Numbers without manual drudgery',
     overviewParagraphs: [
@@ -417,7 +430,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('finance'),
   }),
   legal: buildPage({
-    slug: 'legal', kind: 'team', missionLabel: 'Unit brief', title: 'AI Legal Team', titleAccent: 'with care',
+    slug: 'legal', kind: 'team', missionLabel: 'Team', title: 'AI Legal Team', titleAccent: 'with care',
     description: 'Contract review, compliance checks, and document prep.',
     overviewTitle: 'Legal prep, not legal advice',
     overviewParagraphs: [
@@ -428,7 +441,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('legal'),
   }),
   'business-development': buildPage({
-    slug: 'business-development', kind: 'team', missionLabel: 'Unit brief', title: 'AI BD Team', titleAccent: 'that scouts',
+    slug: 'business-development', kind: 'team', missionLabel: 'Team', title: 'AI BD Team', titleAccent: 'that scouts',
     description: 'Partnership research, outreach, and pipeline tracking.',
     overviewTitle: 'BD research at scale',
     overviewParagraphs: [
@@ -439,7 +452,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('business development'),
   }),
   research: buildPage({
-    slug: 'research', kind: 'team', missionLabel: 'Unit brief', title: 'AI Research Team', titleAccent: 'continuously',
+    slug: 'research', kind: 'team', missionLabel: 'Team', title: 'AI Research Team', titleAccent: 'continuously',
     description: 'Market research, competitive intel, and synthesis.',
     overviewTitle: 'Intel that compounds',
     overviewParagraphs: [
@@ -450,7 +463,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('research'),
   }),
   security: buildPage({
-    slug: 'security', kind: 'team', missionLabel: 'Unit brief', title: 'AI Security Team', titleAccent: 'around the clock',
+    slug: 'security', kind: 'team', missionLabel: 'Team', title: 'AI Security Team', titleAccent: 'around the clock',
     description: 'Audits, monitoring, and security checklist execution.',
     overviewTitle: 'Security ops assistance',
     overviewParagraphs: [
@@ -461,7 +474,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('security'),
   }),
   pr: buildPage({
-    slug: 'pr', kind: 'team', missionLabel: 'Unit brief', title: 'AI PR Team', titleAccent: 'on message',
+    slug: 'pr', kind: 'team', missionLabel: 'Team', title: 'AI PR Team', titleAccent: 'on message',
     description: 'Press drafts, media lists, and announcement prep.',
     overviewTitle: 'Comms prep faster',
     overviewParagraphs: [
@@ -472,7 +485,7 @@ const teamContent: Record<string, SubpageContent> = {
     benefits: genericTeamBenefits('PR'),
   }),
   growth: buildPage({
-    slug: 'growth', kind: 'team', missionLabel: 'Unit brief', title: 'AI Growth Team', titleAccent: 'with data',
+    slug: 'growth', kind: 'team', missionLabel: 'Team', title: 'AI Growth Team', titleAccent: 'with data',
     description: 'Experiments, funnel analysis, and retention plays.',
     overviewTitle: 'Growth loops automated',
     overviewParagraphs: [
@@ -493,15 +506,14 @@ for (const item of featureNavItems) {
     featureContent[slug] = buildPage({
       slug,
       kind: 'feature',
-      missionLabel: 'Feature brief',
+      missionLabel: 'Feature',
       title: item.title,
       titleAccent: 'with Trooper',
       description: item.description ?? `Learn how Trooper handles ${item.title.toLowerCase()}.`,
       overviewTitle: `How ${item.title} works`,
       overviewParagraphs: [
         item.description ?? '',
-        'Trooper agents execute real work through tickets, tools, and traced decisions.',
-        'Deploy on your private OpenClaw runtime and connect the skills your team already uses.',
+        'Give the job to an agent and follow it on your board.',
       ].filter(Boolean),
       benefits: genericFeatureBenefits(item.title.toLowerCase()),
     });
@@ -518,7 +530,7 @@ for (const item of teamNavItems) {
     teamContent[slug] = buildPage({
       slug,
       kind: 'team',
-      missionLabel: 'Unit brief',
+      missionLabel: 'Team',
       title: `AI ${item.title} Team`,
       titleAccent: 'with Trooper',
       description: item.description ?? `AI ${item.title} unit for your company.`,
@@ -538,15 +550,14 @@ for (const [slug, meta] of Object.entries(legacyFeatureSlugs)) {
     featureContent[slug] = buildPage({
       slug,
       kind: 'feature',
-      missionLabel: 'Feature brief',
+      missionLabel: 'Feature',
       title: meta.title,
       titleAccent: 'with Trooper',
       description: meta.description,
-      overviewTitle: `About ${meta.title}`,
+      overviewTitle: `What you can hand over`,
       overviewParagraphs: [
         meta.description,
-        'Trooper agents integrate this capability into your org structure and ticket workflow.',
-        'Connect OpenClaw skills and deploy in minutes.',
+        'Give the job to an agent and follow it on your board.',
       ],
       benefits: genericFeatureBenefits(meta.title.toLowerCase()),
     });

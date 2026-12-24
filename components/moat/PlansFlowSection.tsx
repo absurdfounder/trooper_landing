@@ -106,8 +106,9 @@ export default function PlansFlowSection() {
     <div className="flex flex-col gap-7 sm:gap-10">
       <div className="flex flex-col">
         <h2 id="plans-title" className="h2-section">
-          Use the plans you <span className="text-ink-muted">already pay for.</span>
+          Use the AI plan you already pay for
         </h2>
+        <p className="lede">Connect Claude, ChatGPT, Gemini or Cursor and give each agent the model that suits its job. No plan? Use API keys or Trooper credits.</p>
       </div>
 
       <div className={styles.well}>

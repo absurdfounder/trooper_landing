@@ -4,33 +4,33 @@ import { motion } from 'framer-motion';
 import { Check, KeyRound, Lock, ServerCog } from 'lucide-react';
 
 const controls = [
-  { label: 'Pause.', colorClass: 'text-white/55' },
-  { label: 'Resume.', colorClass: 'text-ok-300' },
-  { label: 'Override.', colorClass: 'text-white' },
-  { label: 'Reassign.', colorClass: 'text-white/70' },
-  { label: 'Terminate.', colorClass: 'text-white' },
+  { label: 'Pause', colorClass: 'text-white/55' },
+  { label: 'Resume', colorClass: 'text-ok-300' },
+  { label: 'Take over', colorClass: 'text-white' },
+  { label: 'Reassign', colorClass: 'text-white/70' },
+  { label: 'Stop', colorClass: 'text-white' },
 ] as const;
 
 const guarantees = [
   {
     icon: Check,
-    title: 'No action without approval',
-    body: 'Commits, replies and campaigns wait in Human Review until you release them. Autonomy is a privilege you grant, not a default.',
+    title: 'Say what needs a yes',
+    body: 'Pick the actions that wait for a person, such as merging code, sending an email or starting a campaign.',
   },
   {
     icon: KeyRound,
-    title: 'Your keys stay yours',
-    body: 'API keys are never stored on our servers. Every organization gets an isolated workspace with encrypted connections.',
+    title: 'Use your own AI account',
+    body: 'Connect a plan or API key you already have and pay the provider directly. Each company gets its own separate workspace.',
   },
   {
     icon: ServerCog,
-    title: 'Run it on your own hardware',
-    body: 'Self-host the whole workforce, or point it at local models. Enterprise adds SSO, private VPC and on-prem deployment.',
+    title: 'Run it on your own machine',
+    body: 'Install Trooper on a laptop or server you own. Bigger companies can ask us about SSO and a private network.',
   },
   {
     icon: Lock,
-    title: 'You are the board',
-    body: 'Troopers cannot hire other troopers, raise their own budgets, or run a strategy you have not reviewed.',
+    title: 'Stop anything, any time',
+    body: 'Pause an agent, take over its task or give the job to someone else.',
   },
 ] as const;
 
@@ -60,9 +60,7 @@ export default function GovernanceSection({ eyebrowNumber = '06' }: GovernanceSe
         viewport={{ once: true, margin: '-40px' }}
       >
         <h2 className="h2-section-dark">
-          Your troopers work for you.
-          <br />
-          Just you.
+          You decide how far they can go
         </h2>
       </motion.div>
 

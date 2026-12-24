@@ -15,7 +15,7 @@ type Row = {
 
 const PLANS: { key: PlanKey; label: string; price: string }[] = [
   { key: 'self', label: 'Self install', price: `${formatUsd(PRICING_USD.selfInstallLifetime)} once` },
-  { key: 'seat', label: 'Workspace', price: `${formatUsd(PRICING_USD.seatMonthly)} per human / mo` },
+  { key: 'seat', label: 'Workspace', price: `${formatUsd(PRICING_USD.seatMonthly)} a person / month` },
 ];
 
 const GROUPS: { title: string; rows: Row[] }[] = [
@@ -25,25 +25,25 @@ const GROUPS: { title: string; rows: Row[] }[] = [
       { feature: 'Unlimited agents', self: true, seat: true },
       { feature: 'Unlimited messaging and calls', self: true, seat: true },
       { feature: 'Unlimited research', self: true, seat: true },
-      { feature: 'Multi-agent orchestration', self: true, seat: true },
+      { feature: 'Agents that hand work to each other', self: true, seat: true },
       { feature: 'Cloud computer', self: false, seat: true },
       { feature: 'Runs on a machine you own', self: true, seat: true },
-      { feature: 'Where your data lives', self: 'On your computer', seat: 'On your VPS' },
+      { feature: 'Where your data lives', self: 'On your computer', seat: 'On your private server' },
       { feature: 'Works when your computer is off', self: false, seat: true },
     ],
   },
   {
     title: 'Models',
     rows: [
-      { feature: 'Recharge credits on Trooper', self: false, seat: true },
-      { feature: 'Bring your own keys', self: true, seat: true },
-      { feature: 'Existing Claude and ChatGPT subscription', self: true, seat: true },
+      { feature: 'Buy Trooper credits', self: false, seat: true },
+      { feature: 'Use your own API keys', self: true, seat: true },
+      { feature: 'Use your Claude or ChatGPT plan', self: true, seat: true },
     ],
   },
   {
     title: 'Memory and tools',
     rows: [
-      { feature: 'Adaptive memory', self: true, seat: true },
+      { feature: 'Memory of past work', self: true, seat: true },
       { feature: 'Shared team memory', self: false, seat: true },
       { feature: 'Skills, plugins, and browser automation', self: true, seat: true },
       { feature: 'GitHub, email, and the tools you already use', self: true, seat: true },
@@ -59,9 +59,8 @@ const GROUPS: { title: string; rows: Row[] }[] = [
   {
     title: 'Security and support',
     rows: [
-      { feature: 'Privacy', self: true, seat: true },
       { feature: 'Encrypted workspace', self: true, seat: true },
-      { feature: 'SSO and private VPC', self: 'Talk to us', seat: 'Talk to us' },
+      { feature: 'SSO and private network', self: 'Talk to us', seat: 'Talk to us' },
       { feature: 'Community support', self: true, seat: true },
       { feature: 'Priority email support', self: false, seat: true },
     ],
@@ -82,7 +81,7 @@ function CellMark({ cell }: { cell: Cell }) {
 export default function PlanCompare() {
   return (
     <div>
-      <h2 className="h2-section">Compare the plans.</h2>
+      <h2 className="h2-section">What you get with each plan</h2>
       <div className="mt-8 overflow-x-auto">
         <table className="w-full min-w-[36rem] border-collapse text-left">
           <thead>
@@ -126,10 +125,10 @@ export default function PlanCompare() {
         <div className="min-w-0">
           <p className="kicker">Enterprise</p>
           <p className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">
-            Install on your own server.
+            Need it inside your own network?
           </p>
           <p className="mt-1 max-w-xl text-sm leading-6 text-ink-muted">
-            Your machines, your network. Custom price.
+            We’ll help you install Trooper on your servers and agree a price.
           </p>
         </div>
         <PixelButton

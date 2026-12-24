@@ -77,7 +77,7 @@ function buildTeamPage(args: BuildArgs): TeamPageContent {
     playbookWorkflow,
     featureSections,
     extraSection,
-    missionLabel: args.missionLabel ?? 'Unit brief',
+    missionLabel: args.missionLabel ?? 'Team',
     meta: {
       title: `${args.title} | Trooper`,
       description: args.description,

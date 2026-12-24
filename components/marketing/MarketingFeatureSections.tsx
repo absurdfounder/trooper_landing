@@ -96,13 +96,13 @@ type MarketingFeatureSectionsProps = {
 const defaultHeadingLines: MarketingHeadlineLine[] = [
   {
     parts: [
-      { text: 'What this team', tone: 'default' },
-      { text: 'does', tone: 'default' },
+      { text: 'See what it looks', tone: 'default' },
+      { text: 'like', tone: 'default' },
     ],
     iconAfter: 0,
   },
   {
-    parts: [{ text: 'on Trooper.', tone: 'brand' }],
+    parts: [{ text: 'at work', tone: 'brand' }],
   },
 ];
 
@@ -115,9 +115,9 @@ export default function MarketingFeatureSections({
   sections,
   eyebrow = 'Capabilities',
   eyebrowNumber = '03',
-  heading = 'What this team does on Trooper.',
+  heading = 'See what it looks like at work',
   headingLines = defaultHeadingLines,
-  subheading = 'Each row is one clear capability — ask in chat, watch it run, approve before anything ships.',
+  subheading = 'Ask in chat, watch the work happen, then check the result.',
 }: MarketingFeatureSectionsProps) {
   const rowRefs = useRef<Array<HTMLElement | null>>([]);
   const activeRef = useRef(-1);

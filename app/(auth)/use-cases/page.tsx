@@ -27,11 +27,10 @@ export default function UseCasesHubPage() {
       <section className="max-w-7xl mx-auto">
         <div className="page-hero-padding keep-light px-4 sm:px-6 lg:px-8 pb-10">
           <h1 className="font-funneldisplay text-3xl sm:text-4xl md:text-[2.5rem] tracking-tight text-slate-900 max-w-3xl">
-            AI Agent Use Cases
+            Pick a job to hand over
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-            See how Trooper AI agents handle lead generation, sales research, CRM updates, code writing,
-            browser automation, customer support, and more.
+            Finding leads, fixing bugs, answering customers, keeping the CRM up to date. Choose one and see how an agent does it, step by step.
           </p>
           <div className="mt-6">
             <PixelButton
@@ -41,7 +40,7 @@ export default function UseCasesHubPage() {
               tone="brand"
               icon={<ArrowRight className="h-4 w-4" />}
             >
-              Deploy agents
+              Try it free
             </PixelButton>
           </div>
         </div>

@@ -8,8 +8,8 @@ import CompareMark from './CompareMark';
 export default function CompareCards() {
   return (
     <>
-      <h2 className="h2-section">How Trooper compares</h2>
-      <p className="lede">Honest pages. Each one says where the other product is better.</p>
+      <h2 className="h2-section">See how Trooper compares</h2>
+      <p className="lede">What each one costs, what it does better, and when you should pick it instead.</p>
       <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {COMPARISON_LIST.map((item) => (
           <li key={item.slug} className="min-w-0">

@@ -255,7 +255,7 @@ function BadgeRow({ badges }: { badges: NonNullable<OgHeroContent['badgeIcons']>
   );
 }
 
-const HOME_TRUST = ['Free to start', 'No credit card', 'Your keys stay yours'] as const;
+const HOME_TRUST = ['Free for 7 days', 'Use your own AI plan', 'You approve the big steps'] as const;
 
 function TrustRow() {
   return (

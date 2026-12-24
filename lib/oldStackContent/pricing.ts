@@ -1,16 +1,16 @@
 import type { OldStackContent } from './types';
 
 export const PRICING_OLD_STACK: OldStackContent = {
-  "dividerLabel": "One Mission Control replaces all of it",
-  "trooperPriceLabel": "$25 per human / mo",
+  "dividerLabel": "One workspace does the work of all ten",
+  "trooperPriceLabel": "$25 a person / month",
   "agentAck": "On it.",
   "userHire": "",
   "closingCta": "",
-  "footnote": "*you are still the orchestration layer",
+  "footnote": "*Example prices. You still move the work between them.",
   "timeLabel": "all week",
-  "eyebrow": "What teams stitch together without Trooper",
-  "headline": "Ten subscriptions.",
-  "headlineEmphasis": "One Trooper.",
+  "eyebrow": "Without Trooper",
+  "headline": "Paying for ten AI tools?",
+  "headlineEmphasis": "Try one.",
   "lede": "",
   "tools": [
     {
@@ -68,41 +68,41 @@ export const PRICING_OLD_STACK: OldStackContent = {
       "value": "all week"
     }
   ],
-  "agentLabel": "Mission Control · online",
-  "userAsk": "Requirement: turn this stack into workflows that run every week.",
+  "agentLabel": "Trooper · online",
+  "userAsk": "Take these jobs over and run them every week.",
   "steps": [
     {
       "title": "Support, sales, meetings",
-      "detail": "Weekly workflows on shared memory",
+      "detail": "Weekly jobs that share one memory",
       "icon": "users",
       "tags": ["Support", "Sales", "Meetings"]
     },
     {
       "title": "Plugins",
-      "detail": "Gmail, Slack, GitHub, CRM — the tools you keep",
+      "detail": "Gmail, Slack, GitHub, and the CRM you keep",
       "icon": "mail",
       "tags": ["1,000+ plugins"]
     },
     {
       "title": "Skills",
-      "detail": "Builder, code, and the zaps, on your own keys",
+      "detail": "Coding and automations, on your own keys",
       "icon": "clipboard",
       "tags": ["3,000+ skills", "BYO keys"]
     },
     {
       "title": "Computer use",
-      "detail": "Browser automation on the cloud computer",
+      "detail": "An agent uses the browser in the cloud",
       "icon": "search",
       "tags": ["Cloud computer"]
     },
     {
       "title": "Memory and tracing",
-      "detail": "One memory. Every run traced.",
+      "detail": "One memory, and a record of every run",
       "icon": "file",
       "tags": ["RAG", "Tracing"]
     }
   ],
   "pendingTitle": "Auto-run every week?",
-  "pendingDetail": "Approvals stay on. Nothing sends without your yes.",
-  "closingLine": "Done. Skills, plugins, and the computer run every week."
+  "pendingDetail": "You still approve the steps you choose.",
+  "closingLine": "Done. It runs every week from now on."
 };

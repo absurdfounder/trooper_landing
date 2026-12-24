@@ -125,8 +125,8 @@ export default function PriceExplorer({ titleAs: Title = 'h2', showFullPricingLi
   return (
     <div className="mx-auto max-w-5xl">
       <div className="text-center">
-        <Title className="h2-section mx-auto">One price per person</Title>
-        <p className="lede mx-auto">Add as many agents as you like. You only pay for the people.</p>
+        <Title className="h2-section mx-auto">Pay for people, not agents</Title>
+        <p className="lede mx-auto">Add as many agents as the work needs. Your price only changes when a person joins.</p>
         <div className="mt-8 flex justify-center">
           <Choice legend="How Trooper runs" hidden options={PLANS} value={plan} onChange={setPlan} />
         </div>

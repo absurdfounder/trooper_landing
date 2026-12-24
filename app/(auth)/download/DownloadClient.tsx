@@ -22,7 +22,7 @@ export default function DownloadClient() {
           <div className="page-hero-padding px-4 sm:px-6 lg:px-8">
             <h1>Download Trooper</h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
-              Get the Mac app, or open Trooper in your browser. Your agents and chats are the same in both.
+              Get the Mac app or use your browser. You’ll find the same agents, chats and tasks in both.
             </p>
           </div>
         </section>
@@ -38,7 +38,7 @@ export default function DownloadClient() {
       </SectionShell>
 
       <SectionShell noBorder rhythm>
-        <h2 className="h2-section">Then what?</h2>
+        <h2 className="h2-section">Your first job in three steps</h2>
         <ol className="mt-8 grid gap-8 md:grid-cols-3">
           {STEPS.map((step, index) => (
             <li key={step.title} className="border-t border-black/10 pt-5">

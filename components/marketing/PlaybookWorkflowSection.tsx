@@ -21,8 +21,8 @@ type PlaybookWorkflowSectionProps = {
 const defaultHeadline = [
   {
     parts: [
-      { text: 'Build agents that run', tone: 'default' as const },
-      { text: 'your playbooks.', tone: 'brand' as const },
+      { text: 'See the steps', tone: 'default' as const },
+      { text: 'an agent follows', tone: 'brand' as const },
     ],
   },
 ];
@@ -136,16 +136,6 @@ function WorkflowCanvas({ workflow }: { workflow: PlaybookWorkflow }) {
         ))}
       </div>
 
-      {workflow.statusBar && (
-        <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/90 px-3 py-2.5 sm:px-4 sm:py-3">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:text-[11px]">
-            {workflow.statusBar.label}
-          </span>
-          <span className="font-mono text-xs font-bold text-trooper sm:text-sm">
-            {workflow.statusBar.value}
-          </span>
-        </div>
-      )}
       </div>
     </div>
   );
@@ -153,7 +143,7 @@ function WorkflowCanvas({ workflow }: { workflow: PlaybookWorkflow }) {
 
 export default function PlaybookWorkflowSection({
   content,
-  eyebrow = 'Playbooks',
+  eyebrow = 'Examples',
   eyebrowNumber = '04',
 }: PlaybookWorkflowSectionProps) {
   const [activeId, setActiveId] = useState(content.playbooks[0]?.id ?? '');

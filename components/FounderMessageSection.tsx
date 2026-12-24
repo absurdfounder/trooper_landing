@@ -150,7 +150,7 @@ export default function FounderMessageSection() {
                   <p className="font-sans text-[14px] leading-[1.65] tracking-[-0.015em] text-neutral-600">
                     everyone deserves a fully powered agentic system that does real work for them. that
                     power should not sit only in the hands of big corporations — so we built trooper for
-                    you, and made it free for anyone to use. the goal is simple:{' '}
+                    you. the goal is simple:{' '}
                     <mark className="rounded-[3px] bg-[#ffe566]/90 px-0.5 text-neutral-800">
                       break out of uninspired chat interfaces and clunky terminals.
                     </mark>
@@ -216,7 +216,7 @@ export default function FounderMessageSection() {
                 <p className="font-sans text-[18px] leading-[1.75] tracking-[-0.015em] text-neutral-600">
                   everyone deserves a fully powered agentic system that does real work for them. that
                   power should not sit only in the hands of big corporations — so we built trooper for
-                  you, and made it free for anyone to use. the goal is simple:{' '}
+                  you. the goal is simple:{' '}
                   <mark className="rounded-[3px] bg-[#ffe566]/90 px-0.5 text-neutral-800">
                     break out of uninspired chat interfaces and clunky terminals.
                   </mark>
